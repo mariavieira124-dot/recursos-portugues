@@ -3,77 +3,123 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Recursos Digitais de Português</title>
+    <title>Recursos Digitais de Português & MILAGE</title>
     <style>
         :root {
             --navy-dark: #0b192c;
             --navy: #1e3a5f;
             --gold: #c59b27;
-            --gold-light: #fef3c7;
-            --gold-hover: #a8821d;
+            --gold-bright: #f3c64f;
             --bg: #f8fafc;
             --card-bg: #ffffff;
             --text: #0f172a;
             --text-light: #475569;
         }
         * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
-        body { background-color: var(--bg); color: var(--text); line-height: 1.6; }
+        body { background-color: var(--bg); color: var(--text); line-height: 1.6; min-height: 100vh; display: flex; flex-direction: column; }
 
-        /* Cabeçalho Institucional Azul Escuro & Dourado */
+        /* Cabeçalho */
         header {
             background: linear-gradient(135deg, var(--navy-dark) 0%, var(--navy) 100%);
             color: #ffffff;
             text-align: center;
-            padding: 3rem 1.5rem 2.75rem;
+            padding: 2.2rem 1.5rem 2rem;
             border-bottom: 4px solid var(--gold);
-            margin-bottom: 2.25rem;
             box-shadow: 0 4px 12px rgba(11, 25, 44, 0.15);
         }
-        header h1 {
-            font-size: 2.2rem;
-            font-weight: 700;
-            letter-spacing: -0.02em;
-            margin-bottom: 0.5rem;
+        header h1 { font-size: 2rem; font-weight: 700; letter-spacing: -0.02em; margin-bottom: 0.35rem; }
+        header h1 span { color: var(--gold-bright); }
+        header p { color: #cbd5e1; font-size: 1rem; max-width: 650px; margin: 0 auto; }
+
+        .container { max-width: 1140px; width: 100%; margin: 0 auto; padding: 2rem 1.25rem 3.5rem; flex-grow: 1; }
+
+        /* Secção Capa com Mascote */
+        .cover-hero {
+            background: #ffffff;
+            border-radius: 20px;
+            padding: 2.5rem 2rem;
+            margin-bottom: 2rem;
+            border: 1px solid #e2e8f0;
+            border-top: 4px solid var(--gold);
+            box-shadow: 0 10px 25px -5px rgba(11, 25, 44, 0.08);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 2.5rem;
+            flex-wrap: wrap;
+            text-align: left;
+            transition: all 0.3s ease;
         }
-        header h1 span { color: #f3c64f; }
-        header p { color: #cbd5e1; font-size: 1.05rem; max-width: 650px; margin: 0 auto; }
+        .cover-hero.hidden { display: none; }
+        .mascot-img {
+            width: 210px;
+            max-width: 100%;
+            height: auto;
+            filter: drop-shadow(0 8px 14px rgba(11, 25, 44, 0.14));
+            animation: float 4s ease-in-out infinite;
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-7px); }
+        }
+        .cover-text { max-width: 520px; }
+        .cover-text h2 { font-size: 1.65rem; color: var(--navy-dark); margin-bottom: 0.65rem; }
+        .cover-text p { color: var(--text-light); font-size: 1.02rem; margin-bottom: 0.5rem; }
+        .cover-hint {
+            display: inline-block; margin-top: 0.75rem; font-size: 0.88rem;
+            font-weight: 600; color: var(--navy); background: #fefce8;
+            border: 1px solid #fde047; padding: 0.4rem 0.9rem; border-radius: 999px;
+        }
 
-        .container { max-width: 1140px; margin: 0 auto; padding: 0 1.25rem 3rem; }
-
-        /* Barra de Pesquisa e Filtros */
-        .controls { display: flex; flex-direction: column; gap: 1.25rem; margin-bottom: 2.25rem; align-items: center; }
+        /* Barra de Pesquisa e Botões de Domínio */
+        .controls { display: flex; flex-direction: column; gap: 1.25rem; margin-bottom: 2rem; align-items: center; }
+        .search-row { display: flex; gap: 0.6rem; width: 100%; max-width: 560px; justify-content: center; }
         #searchInput {
-            width: 100%; max-width: 480px; padding: 0.8rem 1.35rem;
+            flex-grow: 1; padding: 0.8rem 1.35rem;
             border: 1.5px solid #cbd5e1; border-radius: 999px; font-size: 1rem;
-            background: #ffffff; color: var(--text);
-            outline: none; transition: all 0.2s;
+            background: #ffffff; color: var(--text); outline: none; transition: all 0.2s;
             box-shadow: 0 2px 6px rgba(11, 25, 44, 0.04);
         }
         #searchInput:focus { border-color: var(--gold); box-shadow: 0 0 0 3px rgba(197, 155, 39, 0.18); }
 
-        .filters { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.55rem; }
+        .back-btn {
+            display: none; align-items: center; gap: 0.35rem;
+            background: #e2e8f0; color: var(--navy-dark); border: none;
+            padding: 0 1.1rem; border-radius: 999px; font-weight: 600;
+            font-size: 0.88rem; cursor: pointer; transition: background 0.2s; white-space: nowrap;
+        }
+        .back-btn:hover { background: #cbd5e1; }
+        .back-btn.visible { display: inline-flex; }
+
+        .filters { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.6rem; }
         .filter-btn {
-            background: #ffffff; border: 1.5px solid #cbd5e1; padding: 0.5rem 1.05rem;
-            border-radius: 999px; cursor: pointer; font-weight: 600; font-size: 0.82rem;
+            background: #ffffff; border: 1.5px solid #cbd5e1; padding: 0.6rem 1.15rem;
+            border-radius: 999px; cursor: pointer; font-weight: 600; font-size: 0.85rem;
             color: var(--navy); transition: all 0.2s; letter-spacing: 0.02em;
+            box-shadow: 0 2px 4px rgba(11, 25, 44, 0.03);
         }
-        .filter-btn:hover { border-color: var(--gold); color: var(--navy-dark); background: #fffbeb; }
+        .filter-btn:hover { border-color: var(--gold); color: var(--navy-dark); background: #fffbeb; transform: translateY(-1px); }
         .filter-btn.active {
-            background: var(--navy-dark); color: #f3c64f;
-            border-color: var(--gold); box-shadow: 0 2px 8px rgba(11, 25, 44, 0.18);
+            background: var(--navy-dark); color: var(--gold-bright);
+            border-color: var(--gold); box-shadow: 0 4px 10px rgba(11, 25, 44, 0.2);
         }
 
-        /* Destaque subtil no botão Apoio ao Prof */
+        /* Destaques para MILAGE e Apoio ao Prof */
+        .filter-btn[data-domain="MILAGE APRENDER+"] {
+            border-color: #2563eb; color: #1d4ed8; background: #eff6ff;
+        }
+        .filter-btn[data-domain="MILAGE APRENDER+"].active {
+            background: #1d4ed8; color: #ffffff; border-color: var(--gold);
+        }
         .filter-btn[data-domain="APOIO AO PROF"] {
-            border-style: dashed;
-            border-color: var(--gold);
+            border-style: dashed; border-color: var(--gold);
         }
-        .filter-btn[data-domain="APOIO AO PROF"].active {
-            border-style: solid;
-        }
+        .filter-btn[data-domain="APOIO AO PROF"].active { border-style: solid; }
 
-        /* Grelha de Cartões */
-        .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 1.5rem; }
+        /* Grelha de Cartões (oculta na capa) */
+        .grid { display: none; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 1.5rem; }
+        .grid.visible { display: grid; }
+
         .card {
             background: var(--card-bg); border-radius: 12px; padding: 1.6rem;
             box-shadow: 0 4px 10px rgba(11, 25, 44, 0.05);
@@ -93,16 +139,14 @@
             letter-spacing: 0.04em; margin-bottom: 0.85rem; width: fit-content;
             background: #f1f5f9; color: var(--navy); border: 1px solid #cbd5e1;
         }
-        /* Etiquetas harmonizadas com a paleta Azul & Dourado */
         .dom-ORALIDADE { background: #eff6ff; color: #1e40af; border-color: #bfdbfe; }
         .dom-LEITURA { background: #f0f9ff; color: #0369a1; border-color: #bae6fd; }
         .dom-EDUCAÇÃO-LITERÁRIA { background: #fefce8; color: #854d0e; border-color: #fde047; }
         .dom-GRAMÁTICA { background: #f8fafc; color: #0f172a; border-color: #94a3b8; }
         .dom-ESCRITA { background: #fffbeb; color: #92400e; border-color: #fcd34d; }
         .dom-VALORES { background: #eef2ff; color: #3730a3; border-color: #c7d2fe; }
-        .dom-APOIO-AO-PROF {
-            background: var(--navy-dark); color: #f3c64f; border-color: var(--gold);
-        }
+        .dom-MILAGE-APRENDER\+ { background: #dbeafe; color: #1e3a8a; border-color: #60a5fa; }
+        .dom-APOIO-AO-PROF { background: var(--navy-dark); color: var(--gold-bright); border-color: var(--gold); }
 
         .card h3 { font-size: 1.22rem; margin-bottom: 0.55rem; color: var(--navy-dark); }
         .card p { color: var(--text-light); font-size: 0.95rem; margin-bottom: 1.5rem; flex-grow: 1; }
@@ -111,31 +155,48 @@
             text-decoration: none; padding: 0.7rem 1rem; border-radius: 8px; font-weight: 600;
             border: 1px solid var(--navy-dark); transition: all 0.2s;
         }
-        .card a:hover {
-            background: var(--gold); color: var(--navy-dark); border-color: var(--gold);
-        }
+        .card a:hover { background: var(--gold); color: var(--navy-dark); border-color: var(--gold); }
         .empty-msg { text-align: center; grid-column: 1 / -1; color: var(--text-light); padding: 2.5rem; }
+
+        @media (max-width: 640px) {
+            .cover-hero { text-align: center; padding: 2rem 1.25rem; }
+            .mascot-img { width: 165px; }
+        }
     </style>
 </head>
 <body>
 
 <header>
     <h1>Repositório de Recursos <span>Interativos</span></h1>
-    <p>Aplicações, atividades digitais e ferramentas organizados por domínio</p>
+    <p>Português &amp; MILAGE APRENDER+ • Aplicações e atividades digitais</p>
 </header>
 
 <div class="container">
+    <!-- Capa Inicial com Mascote -->
+    <section class="cover-hero" id="coverHero">
+        <img src="mascote.png" alt="Mascote Português e MILAGE Aprender+" class="mascot-img">
+        <div class="cover-text">
+            <h2>Bem-vindo ao teu espaço de aprendizagem!</h2>
+            <p>Aqui encontras jogos, desafios de leitura, escrita, gramática e atividades interativas organizadas por domínio, incluindo recursos da plataforma <strong>MILAGE APRENDER+</strong>.</p>
+            <span class="cover-hint">👇 Escolhe um domínio abaixo ou usa a pesquisa para começar</span>
+        </div>
+    </section>
+
     <div class="controls">
-        <input type="text" id="searchInput" placeholder="Pesquisar recurso ou palavra-chave...">
+        <div class="search-row">
+            <button class="back-btn" id="backToCoverBtn">← Capa</button>
+            <input type="text" id="searchInput" placeholder="Pesquisar recurso ou palavra-chave...">
+        </div>
         <div class="filters" id="filterButtons">
-            <button class="filter-btn active" data-domain="TODOS">TODOS</button>
             <button class="filter-btn" data-domain="ORALIDADE">ORALIDADE</button>
             <button class="filter-btn" data-domain="LEITURA">LEITURA</button>
             <button class="filter-btn" data-domain="EDUCAÇÃO LITERÁRIA">EDUCAÇÃO LITERÁRIA</button>
             <button class="filter-btn" data-domain="GRAMÁTICA">GRAMÁTICA</button>
             <button class="filter-btn" data-domain="ESCRITA">ESCRITA</button>
             <button class="filter-btn" data-domain="VALORES">VALORES</button>
+            <button class="filter-btn" data-domain="MILAGE APRENDER+">MILAGE APRENDER+</button>
             <button class="filter-btn" data-domain="APOIO AO PROF">APOIO AO PROF</button>
+            <button class="filter-btn" data-domain="TODOS">VER TODOS</button>
         </div>
     </div>
 
@@ -146,7 +207,6 @@
     // COLE O LINK CSV DO SEU GOOGLE SHEETS DENTRO DAS ASPAS ABAIXO:
     const GOOGLE_SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vTwKD-sxwI8ZAb8oLa8YZrwJvP0gOjfcTPHfArWb17QCmWNXWaMocyJDlOFMkBH0THLlhe2wFrh5ZoV/pub?gid=0&single=true&output=csv";
 
-    // Dados iniciais de exemplo (usados se o link acima estiver vazio)
     const fallbackData = [
         {
             Titulo: "Escrita Criativa: Uma Aventura",
@@ -175,7 +235,7 @@
     ];
 
     let allResources = [];
-    let currentDomain = "TODOS";
+    let currentDomain = null; // null = modo capa
 
     function parseCSV(csvText) {
         const lines = csvText.split(/\r?\n/).filter(line => line.trim() !== "");
@@ -207,28 +267,44 @@
         } else {
             allResources = fallbackData;
         }
-        renderCards();
     }
 
-    function renderCards() {
+    function updateView() {
+        const cover = document.getElementById("coverHero");
         const grid = document.getElementById("resourcesGrid");
-        const searchTerm = document.getElementById("searchInput").value.toLowerCase();
+        const backBtn = document.getElementById("backToCoverBtn");
+        const searchTerm = document.getElementById("searchInput").value.trim().toLowerCase();
+
+        // Se não há domínio escolhido nem texto pesquisado, mostra apenas a Capa
+        if (!currentDomain && searchTerm === "") {
+            cover.classList.remove("hidden");
+            grid.classList.remove("visible");
+            backBtn.classList.remove("visible");
+            return;
+        }
+
+        // Caso contrário, esconde a Capa e mostra os cartões filtrados
+        cover.classList.add("hidden");
+        grid.classList.add("visible");
+        backBtn.classList.add("visible");
         grid.innerHTML = "";
 
+        const activeDomain = currentDomain || "TODOS";
+
         const filtered = allResources.filter(item => {
-            const matchesDomain = currentDomain === "TODOS" || item.Dominio === currentDomain;
+            const matchesDomain = activeDomain === "TODOS" || item.Dominio === activeDomain;
             const matchesSearch = item.Titulo.toLowerCase().includes(searchTerm) || 
                                   item.Descricao.toLowerCase().includes(searchTerm);
             return matchesDomain && matchesSearch;
         });
 
         if (filtered.length === 0) {
-            grid.innerHTML = `<p class="empty-msg">Nenhum recurso encontrado para este filtro.</p>`;
+            grid.innerHTML = `<p class="empty-msg">Nenhum recurso encontrado para este domínio ou pesquisa.</p>`;
             return;
         }
 
         filtered.forEach(item => {
-            const badgeClass = "dom-" + item.Dominio.replace(/\s+/g, '-');
+            const badgeClass = "dom-" + item.Dominio.replace(/\s+/g, '-').replace(/\+/g, '\\+');
             const card = document.createElement("div");
             card.className = "card";
             card.innerHTML = `
@@ -248,11 +324,18 @@
             document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
             btn.classList.add("active");
             currentDomain = btn.getAttribute("data-domain");
-            renderCards();
+            updateView();
         });
     });
 
-    document.getElementById("searchInput").addEventListener("input", renderCards);
+    document.getElementById("searchInput").addEventListener("input", updateView);
+
+    document.getElementById("backToCoverBtn").addEventListener("click", () => {
+        currentDomain = null;
+        document.getElementById("searchInput").value = "";
+        document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+        updateView();
+    });
 
     init();
 </script>
