@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Desmonta a Frase! — Português 2.º ciclo</title>
+
+<meta name="theme-color" content="#2f5bea">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Funções sintáticas">
+
+
+<style>
+/* VOICE: caderno de gramática claro, paciente, rigoroso; fala com alunos de 12-15 anos.
+   IDEA: a frase analisada no quadro, com cada constituinte sublinhado a cor e etiquetado.
+   PICTURE: uma frase grande, desmontada em constituintes com parênteses coloridos.
+   COLOUR and TYPE: papel branco, tinta quase preta, cobalto dominante, coral de destaque; Literata + Inter.
+   LAYOUT: barra de separadores; cada vista é uma coluna de trabalho; fichas em grelha que empilha no telemóvel. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#12151c);--ink:light-dark(#171a22,#eceef3);--mute:light-dark(#5a6170,#a3aab8);--line:light-dark(#e3e6ec,#2a303c);--panel:light-dark(#f3f5f9,#1a1f29);--blue:light-dark(#2f5bea,#7d9bff);--coral:light-dark(#d9432a,#ff8a72);--ok:light-dark(#1e7a46,#5fd197);--bad:light-dark(#b3261e,#ff8a80)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Literata,Georgia,serif;line-height:1.1;text-wrap:balance;margin:0 0 .4em}
+h2{font-size:clamp(26px,3.4vw,34px)}h3{font-size:20px}
+button,select{font:inherit;color:inherit}
+button{cursor:pointer;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--bg);padding:8px 16px}
+button:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.pri{background:var(--blue);border-color:var(--blue);color:#fff;font-weight:600}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}.wrap{max-width:1180px;margin:0 auto}
+.muted{color:var(--mute)}.small{font-size:14px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<style>body:has(#mode:checked) .qs{font-size:30px} body:has(#mode:checked) .opts{grid-template-columns:1fr} .cons b{white-space:normal} select{max-width:100%} .qbox{max-width:1000px} .hero h1{max-width:23ch}</style></head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:12px;padding:8px max(5vw,16px);flex-wrap:wrap}
+.brand{font-family:Literata,serif;font-weight:700;font-size:19px;margin-right:auto;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.brand i{display:inline-block;width:22px;height:22px;border-radius:6px;background:var(--blue);position:relative}
+.brand i::after{content:"";position:absolute;left:4px;right:4px;bottom:5px;height:3px;background:#fff;border-radius:2px}
+nav.tabs{display:flex;gap:4px;overflow-x:auto}
+nav.tabs a{flex:none;text-decoration:none;color:var(--mute);padding:10px 14px;border-radius:10px;font-weight:500;min-height:44px;display:flex;align-items:center}
+nav.tabs a[aria-current=page]{background:var(--panel);color:var(--ink)}
+.mark{font-family:Inter,system-ui,sans-serif;font-weight:400;display:inline-flex;align-items:center;gap:6px;min-height:32px;padding:4px 10px;border:1px solid var(--line);border-radius:99px;font-size:13px;color:var(--mute);text-decoration:none;white-space:nowrap}
+.mark b{color:var(--ink);font-weight:600}.mark:hover{border-color:var(--blue)}
+</style>
+<header class="top"><div class="wrap">
+  <div class="brand"><i></i>Desmonta a Frase! · 2.º ciclo <a class="mark" href="https://jfborges.com/2026/12/10/funcoes-sintaticas-uma-app-para-desmontar-a-frase-app/" target="_blank" rel="noopener">Inspirada em <b>TIC, Educação e WEB</b></a></div>
+  <nav class="tabs" aria-label="Secções">
+    <a href="#inicio">Início</a><a href="#aprender">Aprender</a><a href="#treinar">Treinar</a><a href="#analisar">Analisar frases</a><a href="#progresso">Progresso</a><a href="#instalar">Instalar</a>
+  </nav>
+</div></header>
+
+<style>
+.view{display:none}.view.on{display:block}
+.hero{background:var(--panel)}
+.hero h1{font-size:clamp(34px,5vw,52px);max-width:16ch}
+.board{margin:28px 0 8px;background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:clamp(18px,3vw,36px);box-shadow:0 18px 40px -28px rgba(20,30,60,.45)}
+.sent{display:flex;flex-wrap:wrap;gap:14px 10px;align-items:flex-start;font-family:Literata,serif;font-size:clamp(20px,3vw,32px)}
+.cons{display:flex;flex-direction:column;align-items:center;gap:6px}
+.cons b{font-weight:600;padding:0 2px 6px;border-bottom:4px solid var(--c);white-space:nowrap}
+.cons small{font:600 12px/1.2 Inter,sans-serif;color:var(--c);text-align:center;max-width:12ch}
+.pdbar{margin-top:14px;display:flex;gap:10px;align-items:center;font-size:14px;color:var(--mute);flex-wrap:wrap}
+.pdbar span{display:inline-block;height:6px;border-radius:3px;background:var(--mute);opacity:.35}
+.cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.cta a{text-decoration:none}
+.levels{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:8px}
+.lv{border:1px solid var(--line);border-radius:14px;padding:18px}
+.lv h3{font-size:18px}.lv ul{margin:6px 0 0;padding-left:18px}
+.lv li a{color:inherit}
+</style>
+<main>
+<section class="view" id="v-inicio">
+  <div class="band hero"><div class="wrap">
+    <h1>Descobre a função de cada parte da frase</h1>
+    <p class="muted" style="max-width:62ch;margin:0">Fichas, testes e exercícios para dominar as funções sintáticas do 5.º e 6.º anos, com a terminologia do Dicionário Terminológico.</p>
+    <div class="board" aria-label="Exemplo de frase analisada">
+      <div class="sent" id="heroSent">
+        <div class="cons" style="--c:#2f5bea"><b>O professor</b><small>sujeito</small></div>
+        <div class="cons" style="--c:#7a8394"><b>explicou</b><small>verbo</small></div>
+        <div class="cons" style="--c:#e4572e"><b>a matéria</b><small>complemento direto</small></div>
+        <div class="cons" style="--c:#d39200"><b>aos alunos.</b><small>complemento indireto</small></div>
+        
+      </div>
+      <div class="pdbar">Predicado: <strong>explicou a matéria aos alunos.</strong> (verbo + complementos)</div>
+    </div>
+    <div class="cta"><a class="pri" href="#aprender" style="padding:12px 18px;border-radius:10px;color:#fff">Começar pelas fichas</a><a href="#treinar" style="padding:12px 18px;border-radius:10px;border:1px solid var(--line);color:inherit">Ir treinar</a></div>
+  </div></div>
+  <div class="band"><div class="wrap">
+    <h2>Dois níveis de análise</h2>
+    <p class="muted" style="max-width:66ch">Uma função sintática é o papel que um constituinte desempenha dentro de uma unidade maior. Primeiro identifica o sujeito, o predicado e o vocativo. Depois observa os constituintes que fazem parte do predicado.</p>
+    <div class="levels" id="levels"></div>
+  </div></div>
+</section>
+
+<style>
+.learn{display:grid;grid-template-columns:260px minmax(0,1fr);gap:28px;align-items:start}
+.side{position:sticky;top:76px;max-height:calc(100vh - 96px);overflow:auto}
+.side h4{margin:14px 0 6px;font-size:13px;color:var(--mute);font-weight:600}
+.side button{display:block;width:100%;text-align:left;border:0;border-left:4px solid var(--c);border-radius:0 8px 8px 0;margin:2px 0;padding:8px 12px;background:transparent}
+.side button[aria-pressed=true]{background:var(--panel);font-weight:600}
+.card{border:1px solid var(--line);border-radius:18px;padding:clamp(18px,3vw,32px);border-top:8px solid var(--c)}
+.tags{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.tag{font-size:13px;padding:3px 10px;border-radius:99px;background:var(--panel);color:var(--mute)}
+.def{font-size:18px;max-width:68ch}
+.card h3{margin-top:22px}
+.card ol,.card ul{padding-left:20px;max-width:70ch}.card li{margin:6px 0}
+.exs{display:grid;gap:8px;margin-top:8px}
+.ex{font-family:Literata,serif;font-size:18px;background:var(--panel);border-radius:10px;padding:10px 14px}
+mark.t{background:transparent;color:inherit;border-bottom:3px solid var(--c,var(--blue));padding:0 1px;font-weight:600}
+.trap{border-left:4px solid var(--coral);background:var(--panel);border-radius:0 10px 10px 0;padding:10px 14px;margin:8px 0;max-width:72ch}
+@media(max-width:820px){.learn{grid-template-columns:1fr}.side{position:static;max-height:none;display:flex;gap:6px;overflow-x:auto}.side h4{display:none}.side button{flex:none;width:auto;border-left:0;border-bottom:4px solid var(--c);border-radius:8px 8px 0 0}}
+</style>
+<section class="view" id="v-aprender"><div class="band"><div class="wrap learn">
+  <aside class="side" id="side" aria-label="Funções"></aside>
+  <article id="card"></article>
+</div></div></section>
+
+<style>
+.filters{display:flex;gap:12px;flex-wrap:wrap;align-items:end;margin:14px 0 22px}
+.filters label{display:grid;gap:4px;font-size:14px;color:var(--mute)}
+select{min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--bg);padding:8px 12px;font-size:16px;max-width:100%}
+.qbox{border:1px solid var(--line);border-radius:18px;padding:clamp(18px,3vw,32px);max-width:860px}
+.qhead{display:flex;justify-content:space-between;gap:12px;color:var(--mute);font-size:14px;margin-bottom:10px;flex-wrap:wrap}
+.meter{height:6px;background:var(--panel);border-radius:3px;overflow:hidden;margin-bottom:18px}.meter i{display:block;height:100%;background:var(--blue);transition:width .3s}
+.qs{font-family:Literata,serif;font-size:clamp(20px,2.6vw,26px);line-height:1.35;margin:4px 0 18px}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+.opts button{text-align:left;padding:12px 16px;border-width:2px}
+.opts button.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 12%,transparent)}
+.opts button.no{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,transparent)}
+.fb{margin-top:18px;padding:14px 16px;border-radius:12px;background:var(--panel)}
+.fb strong{display:block;margin-bottom:4px}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.big{font-family:Literata,serif;font-size:clamp(48px,8vw,72px);line-height:1}
+</style>
+<section class="view" id="v-treinar"><div class="band"><div class="wrap">
+  <h2>Treinar</h2>
+  <p class="muted" style="max-width:64ch;margin:0">Identifica a função do constituinte sublinhado. Cada ronda tem 5, 10 ou 20 perguntas sorteadas entre os exercícios do filtro escolhido; depois de responder, lê sempre a explicação.</p>
+  <div class="filters">
+    <label>Ano / nível<select id="fYear"></select></label>
+    <label>Função<select id="fFn"></select></label>
+    <label><span>Modo simplificado</span><input type="checkbox" id="mode"></label><label>Número de questões<select id="length"><option>10</option><option>20</option><option>5</option></select></label><button class="pri" id="start">Nova ronda</button>
+    <button id="revErr">Rever os meus erros</button>
+    <span class="muted small" id="fCount" aria-live="polite"></span>
+  </div>
+  <div id="quiz"></div>
+</div></div></section>
+
+<style>
+.an .sent{font-size:clamp(19px,2.6vw,26px);gap:16px 12px;margin:10px 0 6px}
+.an .cons select{font-size:14px;min-height:40px;padding:6px 8px;max-width:190px}
+.an .cons.ok b{border-color:var(--ok)}.an .cons.no b{border-color:var(--bad)}
+.an .cons.fixed b{border-color:#7a8394}
+.an .cons .sol{font:600 12px/1.2 Inter,sans-serif;text-align:center;max-width:16ch}
+.an .cons.no .sol{color:var(--bad)}.an .cons.ok .sol{color:var(--ok)}
+.note{font-size:15px;color:var(--mute);max-width:70ch}
+</style>
+<section class="view" id="v-analisar"><div class="band"><div class="wrap">
+  <h2>Analisar frases</h2>
+  <p class="muted" style="max-width:66ch;margin:0">A frase está dividida em constituintes. Identifica a função de cada um e escolhe o predicado completo. O verbo já está identificado.</p>
+  <label>Ano <select id="anYear"><option value="base">5.º ano</option><option value="a6">6.º ano</option></select></label><div class="qbox an" style="margin-top:20px" id="anBox"></div>
+</div></div></section>
+
+<style>
+.stats{display:grid;gap:10px;max-width:760px;margin-top:16px}
+.st{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr) 5.5em;gap:12px;align-items:center}
+.st .bar{height:12px;background:var(--panel);border-radius:6px;overflow:hidden}.st .bar i{display:block;height:100%;background:var(--c)}
+.st span:last-child{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;font-size:14px}
+@media(max-width:600px){.st{grid-template-columns:minmax(0,1fr) 5em}.st .bar{grid-column:1/-1;grid-row:2}}
+.steps{max-width:70ch;padding-left:20px}.steps li{margin:8px 0}
+.foot{border-top:1px solid var(--line);font-size:14px;color:var(--mute)}
+.foot a{color:inherit}
+</style>
+<section class="view" id="v-progresso"><div class="band"><div class="wrap">
+  <h2>O meu progresso</h2>
+  <p class="muted" style="max-width:64ch;margin:0" id="pSum">Fica guardado apenas neste dispositivo e neste navegador.</p>
+  <div class="stats" id="stats"></div>
+  <div class="row"><button id="reset">Apagar progresso</button></div>
+</div></div></section>
+
+<section class="view" id="v-instalar"><div class="band"><div class="wrap">
+  <h2>Instalar no computador ou no tablet</h2>
+  <p class="muted" style="max-width:66ch">A aplicação abre num navegador, sem precisar de instalação. Podes criar um atalho para facilitar o acesso. As opções para tablets abaixo destinam-se à versão publicada na Internet.</p>
+  <h3>iPad (Safari)</h3>
+  <ol class="steps"><li>Abre a ligação da app no Safari.</li><li>Toca em <b>Partilhar</b> (quadrado com seta para cima).</li><li>Escolhe <b>Adicionar ao ecrã principal</b> e confirma.</li></ol>
+  <h3>Tablet Android (Chrome)</h3>
+  <ol class="steps"><li>Abre a ligação no Chrome.</li><li>Toca no menu <b>⋮</b>.</li><li>Escolhe <b>Adicionar ao ecrã principal</b> (ou <b>Instalar app</b>).</li></ol>
+  <h3>Computador Windows — ficheiro HTML descarregado</h3>
+  <ol class="steps"><li>Guarda o ficheiro HTML numa pasta permanente, por exemplo, Documentos.</li><li>Clica com o botão direito do rato sobre o ficheiro e escolhe <b>Abrir com → Google Chrome</b> (ou Microsoft Edge).</li><li>Para criar um atalho, clica novamente com o botão direito sobre o ficheiro. Se necessário, escolhe <b>Mostrar mais opções</b> e depois <b>Enviar para → Ambiente de trabalho (criar atalho)</b>.</li><li>Abre a aplicação através desse atalho. Não apagues nem mudes de pasta o ficheiro original.</li></ol>
+  <h3>Computador — aplicação publicada na Internet</h3>
+  <p>Se a aplicação estiver publicada num site, abre a respetiva ligação no navegador. No Chrome ou Edge, podes criar um favorito com <b>Ctrl + D</b>. Se o navegador disponibilizar a opção de instalação de aplicações Web, também a podes utilizar. Essa opção pode não aparecer ao abrir um ficheiro HTML local.</p>
+  <p class="note">Não é necessário instalar a aplicação para a utilizar. O ficheiro HTML funciona sem ligação à Internet; o registo de progresso depende do armazenamento local do navegador. Mantém o mesmo ficheiro, localização e navegador para conservar os registos, quando esse armazenamento estiver disponível.</p>
+  <p class="note">Consulta a <a href="https://support.google.com/chrome/answer/9658361?hl=pt" target="_blank" rel="noopener">Ajuda do Google Chrome sobre aplicações Web</a>.</p>
+</div></div></section>
+</main>
+
+<footer class="band foot"><div class="wrap">
+  Terminologia: <a href="https://area.dge.mec.pt/GramaTICa/DT_2008.pdf">Dicionário Terminológico</a> (DGE, 2008). Progressão: Aprendizagens Essenciais de Português, 5.º e 6.º anos (DGE, julho de 2018). Os exemplos foram escolhidos para evitar casos em que as gramáticas divergem.
+  <p>Adaptação pedagógica para o 2.º ciclo · Prof.ª Cândida Vieira · <a href="https://dge.mec.pt/aprendizagens-essenciais-ensino-basico">Aprendizagens Essenciais</a></p><p style="margin:12px 0 0"><a class="mark" href="https://jfborges.com/2026/12/10/funcoes-sintaticas-uma-app-para-desmontar-a-frase-app/" target="_blank" rel="noopener">Sobre esta app: <b>TIC, Educação e WEB</b></a></p>
+</div></footer>
+
+<script>
+{
+const C={suj:'#2f5bea',pred:'#5b6bd6',voc:'#8a4fff',modf:'#6b7280',cd:'#e4572e',ci:'#d39200',cobl:'#c2185b',cag:'#0e9f8e',ps:'#2a9d55',pcd:'#5aa02c',mgv:'#8d6e63',mnr:'#1f8fd1',mna:'#0b5e8e',cn:'#b5179e',cadj:'#7b2cbf'};
+const LV={frase:'Ao nível da frase',gv:'Internas ao grupo verbal'};
+const YR={base:'5.º ano',a6:'6.º ano — inclui revisão do 5.º'};
+const F=[{"id": "suj", "n": "Sujeito simples", "lv": "frase", "y": "base", "d": "É o constituinte com que o verbo concorda. O sujeito simples pode ser um grupo nominal ou um pronome.", "t": ["Procura o verbo.", "Muda o sujeito do singular para o plural e observa a mudança do verbo.", "Experimenta substituir por ele, ela, eles ou elas."], "e": ["{A Rita} lê um livro.", "{Os alunos} escrevem.", "Chegaram {os convidados}."], "k": ["Um sujeito simples pode ter várias palavras e estar no plural."]}, {"id": "sc", "n": "Sujeito composto", "lv": "frase", "y": "base", "d": "É constituído por dois ou mais grupos coordenados.", "t": ["Procura os grupos ligados por «e».", "Confirma a concordância com o verbo."], "e": ["{A Rita e o João} leem.", "{O gato e o cão} brincam."], "k": ["«Os meus amigos» é sujeito simples: não há dois grupos coordenados."]}, {"id": "pred", "n": "Predicado", "lv": "frase", "y": "base", "d": "É a função desempenhada pelo grupo verbal: inclui o verbo e os constituintes que dele dependem.", "t": ["Identifica o verbo.", "Junta os seus complementos e outros constituintes do grupo verbal."], "e": ["A Rita {leu um livro}.", "O avô {contou uma história aos netos}."], "k": ["O predicado não é apenas o verbo. O vocativo não faz parte do predicado."]}, {"id": "voc", "n": "Vocativo", "lv": "frase", "y": "base", "d": "Identifica a pessoa ou entidade a quem nos dirigimos.", "t": ["Procura o chamamento.", "Observa as vírgulas que o isolam."], "e": ["{Rita}, fecha a porta.", "O Pedro chegou, {mãe}."], "k": ["Não confundas «Rita, vem cá!» com «A Rita chegou»."]}, {"id": "cd", "n": "Complemento direto", "lv": "gv", "y": "base", "d": "Completa o sentido de um verbo transitivo direto.", "t": ["Experimenta substituir por o, a, os, as (ou variantes -lo, -la, -no, -na)."], "e": ["A Rita leu {o livro}.", "O João comprou {as maçãs}."], "k": ["A Rita leu-o. O João comprou-as."]}, {"id": "ci", "n": "Complemento indireto", "lv": "gv", "y": "base", "d": "Completa o sentido do verbo e pode indicar o destinatário.", "t": ["Experimenta substituir por lhe ou lhes."], "e": ["A Rita deu um livro {ao João}.", "O avô contou uma história {aos netos}."], "k": ["Nem todas as expressões introduzidas por «a» são complementos indiretos."]}, {"id": "ps", "n": "Predicativo do sujeito", "lv": "gv", "y": "a6", "d": "Atribui uma característica, estado ou identidade ao sujeito através de um verbo copulativo.", "t": ["Procura verbos como ser, estar, parecer ou ficar.", "Identifica o constituinte que caracteriza o sujeito."], "e": ["A Rita está {feliz}.", "Os dias ficaram {frios}."], "k": ["Não confundas com complemento direto."]}, {"id": "cobl", "n": "Complemento oblíquo", "lv": "gv", "y": "a6", "d": "É selecionado pelo verbo e não é complemento direto nem indireto.", "t": ["Observa se o verbo pede uma preposição ou uma indicação de lugar, por exemplo.", "Não se substitui por o/a nem por lhe/lhes."], "e": ["A Rita gosta {de música}.", "O João mora {em Olhão}."], "k": ["«Mora em Olhão» e «Estuda em Olhão» têm funções diferentes."]}, {"id": "cag", "n": "Complemento agente da passiva", "lv": "gv", "y": "a6", "d": "Numa frase passiva, identifica quem pratica a ação.", "t": ["Procura a construção ser + particípio passado.", "Transforma em frase ativa: o agente passa a sujeito."], "e": ["O bolo foi feito {pela avó}.", "A carta foi escrita {pelo João}."], "k": ["Na ativa: A avó fez o bolo."]}, {"id": "mgv", "n": "Modificador do grupo verbal", "lv": "gv", "y": "a6", "d": "Acrescenta informação ao grupo verbal sem ser exigido pelo verbo.", "t": ["Verifica se acrescenta informação de tempo, lugar ou modo.", "Experimenta retirar essa informação."], "e": ["A Rita leu {ontem}.", "O João estudou {na biblioteca}."], "k": ["Nem todos os constituintes que indicam lugar são modificadores."]}];
+C.sc="#157d86";
+const FM=Object.fromEntries(F.map(f=>[f.id,f]));
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const hl=(s,c)=>esc(s).replace(/\{(.+?)\}/g,(m,x)=>`<mark class="t" style="--c:${c}">${x}</mark>`);
+
+/* Exercícios: s = frase com {alvo}; a = resposta; e = explicação. Tipo q: pergunta com opções próprias. */
+const Q=[{"a": "suj", "s": "{A Rita} escreveu um livro.", "e": "O verbo «escreveu» concorda com «A Rita». É um único grupo nominal."}, {"a": "sc", "s": "{A Rita e o João} leram um livro.", "e": "Há dois grupos nominais coordenados por «e»."}, {"a": "pred", "s": "A Rita {escreveu um livro}.", "e": "O predicado inclui o verbo e o complemento direto."}, {"a": "voc", "s": "{Rita}, podes ler um livro?", "e": "É um chamamento, separado por vírgula."}, {"a": "cd", "s": "A Rita escreveu {um livro}.", "e": "Podemos substituir «um livro» por «o»."}, {"a": "ci", "s": "A Rita ofereceu um livro {ao João}.", "e": "O destinatário pode ser substituído por «lhe»."}, {"a": "ps", "s": "A Rita parecia {feliz}.", "e": "O verbo copulativo «parecia» liga o sujeito a uma característica."}, {"a": "cobl", "s": "A Rita gosta {de música}.", "e": "O verbo «gostar» seleciona a preposição «de»."}, {"a": "cag", "s": "A carta foi escrita {pela Rita}.", "e": "Na ativa, «A Rita» é o sujeito que pratica a ação."}, {"a": "mgv", "s": "A Rita leu um livro {ontem}.", "e": "Acrescenta informação não exigida pelo verbo «ler»."}, {"a": "suj", "s": "{O João} leu uma carta.", "e": "O verbo «leu» concorda com «O João». É um único grupo nominal."}, {"a": "sc", "s": "{O João e a Inês} leram uma carta.", "e": "Há dois grupos nominais coordenados por «e»."}, {"a": "pred", "s": "O João {leu uma carta}.", "e": "O predicado inclui o verbo e o complemento direto."}, {"a": "voc", "s": "{João}, podes ler uma carta?", "e": "É um chamamento, separado por vírgula."}, {"a": "cd", "s": "O João leu {uma carta}.", "e": "Podemos substituir «uma carta» por «a»."}, {"a": "ci", "s": "O João ofereceu uma carta {à Inês}.", "e": "O destinatário pode ser substituído por «lhe»."}, {"a": "ps", "s": "O João parecia {contente}.", "e": "O verbo copulativo «parecia» liga o sujeito a uma característica."}, {"a": "cobl", "s": "O João gosta {de histórias}.", "e": "O verbo «gostar» seleciona a preposição «de»."}, {"a": "cag", "s": "A carta foi escrita {pelo João}.", "e": "Na ativa, «O João» é o sujeito que pratica a ação."}, {"a": "mgv", "s": "O João leu uma carta {na biblioteca}.", "e": "Acrescenta informação não exigida pelo verbo «ler»."}, {"a": "suj", "s": "{A Inês} escreveu um poema.", "e": "O verbo «escreveu» concorda com «A Inês». É um único grupo nominal."}, {"a": "sc", "s": "{A Inês e o Miguel} leram um poema.", "e": "Há dois grupos nominais coordenados por «e»."}, {"a": "pred", "s": "A Inês {escreveu um poema}.", "e": "O predicado inclui o verbo e o complemento direto."}, {"a": "voc", "s": "{Inês}, podes ler um poema?", "e": "É um chamamento, separado por vírgula."}, {"a": "cd", "s": "A Inês escreveu {um poema}.", "e": "Podemos substituir «um poema» por «o»."}, {"a": "ci", "s": "A Inês ofereceu um poema {ao Miguel}.", "e": "O destinatário pode ser substituído por «lhe»."}, {"a": "ps", "s": "A Inês parecia {triste}.", "e": "O verbo copulativo «parecia» liga o sujeito a uma característica."}, {"a": "cobl", "s": "A Inês gosta {de animais}.", "e": "O verbo «gostar» seleciona a preposição «de»."}, {"a": "cag", "s": "A carta foi escrita {pela Inês}.", "e": "Na ativa, «A Inês» é o sujeito que pratica a ação."}, {"a": "mgv", "s": "A Inês leu um poema {de manhã}.", "e": "Acrescenta informação não exigida pelo verbo «ler»."}, {"a": "suj", "s": "{O Miguel} leu uma notícia.", "e": "O verbo «leu» concorda com «O Miguel». É um único grupo nominal."}, {"a": "sc", "s": "{O Miguel e a Leonor} leram uma notícia.", "e": "Há dois grupos nominais coordenados por «e»."}, {"a": "pred", "s": "O Miguel {leu uma notícia}.", "e": "O predicado inclui o verbo e o complemento direto."}, {"a": "voc", "s": "{Miguel}, podes ler uma notícia?", "e": "É um chamamento, separado por vírgula."}, {"a": "cd", "s": "O Miguel leu {uma notícia}.", "e": "Podemos substituir «uma notícia» por «a»."}, {"a": "ci", "s": "O Miguel ofereceu uma notícia {à Leonor}.", "e": "O destinatário pode ser substituído por «lhe»."}, {"a": "ps", "s": "O Miguel parecia {alegre}.", "e": "O verbo copulativo «parecia» liga o sujeito a uma característica."}, {"a": "cobl", "s": "O Miguel gosta {de poesia}.", "e": "O verbo «gostar» seleciona a preposição «de»."}, {"a": "cag", "s": "A carta foi escrita {pelo Miguel}.", "e": "Na ativa, «O Miguel» é o sujeito que pratica a ação."}, {"a": "mgv", "s": "O Miguel leu uma notícia {com atenção}.", "e": "Acrescenta informação não exigida pelo verbo «ler»."}, {"a": "suj", "s": "{A Leonor} escreveu um conto.", "e": "O verbo «escreveu» concorda com «A Leonor». É um único grupo nominal."}, {"a": "sc", "s": "{A Leonor e o Pedro} leram um conto.", "e": "Há dois grupos nominais coordenados por «e»."}, {"a": "pred", "s": "A Leonor {escreveu um conto}.", "e": "O predicado inclui o verbo e o complemento direto."}, {"a": "voc", "s": "{Leonor}, podes ler um conto?", "e": "É um chamamento, separado por vírgula."}, {"a": "cd", "s": "A Leonor escreveu {um conto}.", "e": "Podemos substituir «um conto» por «o»."}, {"a": "ci", "s": "A Leonor ofereceu um conto {ao Pedro}.", "e": "O destinatário pode ser substituído por «lhe»."}, {"a": "ps", "s": "A Leonor parecia {feliz}.", "e": "O verbo copulativo «parecia» liga o sujeito a uma característica."}, {"a": "cobl", "s": "A Leonor gosta {de livros}.", "e": "O verbo «gostar» seleciona a preposição «de»."}, {"a": "cag", "s": "A carta foi escrita {pela Leonor}.", "e": "Na ativa, «A Leonor» é o sujeito que pratica a ação."}, {"a": "mgv", "s": "A Leonor leu um conto {no jardim}.", "e": "Acrescenta informação não exigida pelo verbo «ler»."}, {"a": "suj", "s": "{O Pedro} leu uma mensagem.", "e": "O verbo «leu» concorda com «O Pedro». É um único grupo nominal."}, {"a": "sc", "s": "{O Pedro e a Sofia} leram uma mensagem.", "e": "Há dois grupos nominais coordenados por «e»."}, {"a": "pred", "s": "O Pedro {leu uma mensagem}.", "e": "O predicado inclui o verbo e o complemento direto."}, {"a": "voc", "s": "{Pedro}, podes ler uma mensagem?", "e": "É um chamamento, separado por vírgula."}, {"a": "cd", "s": "O Pedro leu {uma mensagem}.", "e": "Podemos substituir «uma mensagem» por «a»."}, {"a": "ci", "s": "O Pedro ofereceu uma mensagem {à Sofia}.", "e": "O destinatário pode ser substituído por «lhe»."}, {"a": "ps", "s": "O Pedro parecia {contente}.", "e": "O verbo copulativo «parecia» liga o sujeito a uma característica."}, {"a": "cobl", "s": "O Pedro gosta {de teatro}.", "e": "O verbo «gostar» seleciona a preposição «de»."}, {"a": "cag", "s": "A carta foi escrita {pelo Pedro}.", "e": "Na ativa, «O Pedro» é o sujeito que pratica a ação."}, {"a": "mgv", "s": "O Pedro leu uma mensagem {à tarde}.", "e": "Acrescenta informação não exigida pelo verbo «ler»."}, {"a": "suj", "s": "{A Sofia} escreveu uma história.", "e": "O verbo «escreveu» concorda com «A Sofia». É um único grupo nominal."}, {"a": "sc", "s": "{A Sofia e o Tomás} leram uma história.", "e": "Há dois grupos nominais coordenados por «e»."}, {"a": "pred", "s": "A Sofia {escreveu uma história}.", "e": "O predicado inclui o verbo e o complemento direto."}, {"a": "voc", "s": "{Sofia}, podes ler uma história?", "e": "É um chamamento, separado por vírgula."}, {"a": "cd", "s": "A Sofia escreveu {uma história}.", "e": "Podemos substituir «uma história» por «a»."}, {"a": "ci", "s": "A Sofia ofereceu uma história {ao Tomás}.", "e": "O destinatário pode ser substituído por «lhe»."}, {"a": "ps", "s": "A Sofia parecia {triste}.", "e": "O verbo copulativo «parecia» liga o sujeito a uma característica."}, {"a": "cobl", "s": "A Sofia gosta {de música}.", "e": "O verbo «gostar» seleciona a preposição «de»."}, {"a": "cag", "s": "A carta foi escrita {pela Sofia}.", "e": "Na ativa, «A Sofia» é o sujeito que pratica a ação."}, {"a": "mgv", "s": "A Sofia leu uma história {ontem}.", "e": "Acrescenta informação não exigida pelo verbo «ler»."}, {"a": "suj", "s": "{O Tomás} leu um texto.", "e": "O verbo «leu» concorda com «O Tomás». É um único grupo nominal."}, {"a": "sc", "s": "{O Tomás e a Marta} leram um texto.", "e": "Há dois grupos nominais coordenados por «e»."}, {"a": "pred", "s": "O Tomás {leu um texto}.", "e": "O predicado inclui o verbo e o complemento direto."}, {"a": "voc", "s": "{Tomás}, podes ler um texto?", "e": "É um chamamento, separado por vírgula."}, {"a": "cd", "s": "O Tomás leu {um texto}.", "e": "Podemos substituir «um texto» por «o»."}, {"a": "ci", "s": "O Tomás ofereceu um texto {à Marta}.", "e": "O destinatário pode ser substituído por «lhe»."}, {"a": "ps", "s": "O Tomás parecia {alegre}.", "e": "O verbo copulativo «parecia» liga o sujeito a uma característica."}, {"a": "cobl", "s": "O Tomás gosta {de histórias}.", "e": "O verbo «gostar» seleciona a preposição «de»."}, {"a": "cag", "s": "A carta foi escrita {pelo Tomás}.", "e": "Na ativa, «O Tomás» é o sujeito que pratica a ação."}, {"a": "mgv", "s": "O Tomás leu um texto {na biblioteca}.", "e": "Acrescenta informação não exigida pelo verbo «ler»."}, {"a": "suj", "s": "{A Marta} escreveu uma lenda.", "e": "O verbo «escreveu» concorda com «A Marta». É um único grupo nominal."}, {"a": "sc", "s": "{A Marta e o Rui} leram uma lenda.", "e": "Há dois grupos nominais coordenados por «e»."}, {"a": "pred", "s": "A Marta {escreveu uma lenda}.", "e": "O predicado inclui o verbo e o complemento direto."}, {"a": "voc", "s": "{Marta}, podes ler uma lenda?", "e": "É um chamamento, separado por vírgula."}, {"a": "cd", "s": "A Marta escreveu {uma lenda}.", "e": "Podemos substituir «uma lenda» por «a»."}, {"a": "ci", "s": "A Marta ofereceu uma lenda {ao Rui}.", "e": "O destinatário pode ser substituído por «lhe»."}, {"a": "ps", "s": "A Marta parecia {feliz}.", "e": "O verbo copulativo «parecia» liga o sujeito a uma característica."}, {"a": "cobl", "s": "A Marta gosta {de animais}.", "e": "O verbo «gostar» seleciona a preposição «de»."}, {"a": "cag", "s": "A carta foi escrita {pela Marta}.", "e": "Na ativa, «A Marta» é o sujeito que pratica a ação."}, {"a": "mgv", "s": "A Marta leu uma lenda {de manhã}.", "e": "Acrescenta informação não exigida pelo verbo «ler»."}, {"a": "suj", "s": "{O Rui} leu um recado.", "e": "O verbo «leu» concorda com «O Rui». É um único grupo nominal."}, {"a": "sc", "s": "{O Rui e a avó} leram um recado.", "e": "Há dois grupos nominais coordenados por «e»."}, {"a": "pred", "s": "O Rui {leu um recado}.", "e": "O predicado inclui o verbo e o complemento direto."}, {"a": "voc", "s": "{Rui}, podes ler um recado?", "e": "É um chamamento, separado por vírgula."}, {"a": "cd", "s": "O Rui leu {um recado}.", "e": "Podemos substituir «um recado» por «o»."}, {"a": "ci", "s": "O Rui ofereceu um recado {à avó}.", "e": "O destinatário pode ser substituído por «lhe»."}, {"a": "ps", "s": "O Rui parecia {contente}.", "e": "O verbo copulativo «parecia» liga o sujeito a uma característica."}, {"a": "cobl", "s": "O Rui gosta {de poesia}.", "e": "O verbo «gostar» seleciona a preposição «de»."}, {"a": "cag", "s": "A carta foi escrita {pelo Rui}.", "e": "Na ativa, «O Rui» é o sujeito que pratica a ação."}, {"a": "mgv", "s": "O Rui leu um recado {com atenção}.", "e": "Acrescenta informação não exigida pelo verbo «ler»."}, {"a": "suj", "s": "{A avó} escreveu uma receita.", "e": "O verbo «escreveu» concorda com «A avó». É um único grupo nominal."}, {"a": "sc", "s": "{A avó e o professor} leram uma receita.", "e": "Há dois grupos nominais coordenados por «e»."}, {"a": "pred", "s": "A avó {escreveu uma receita}.", "e": "O predicado inclui o verbo e o complemento direto."}, {"a": "voc", "s": "{Avó}, podes ler uma receita?", "e": "É um chamamento, separado por vírgula."}, {"a": "cd", "s": "A avó escreveu {uma receita}.", "e": "Podemos substituir «uma receita» por «a»."}, {"a": "ci", "s": "A avó ofereceu uma receita {ao professor}.", "e": "O destinatário pode ser substituído por «lhe»."}, {"a": "ps", "s": "A avó parecia {triste}.", "e": "O verbo copulativo «parecia» liga o sujeito a uma característica."}, {"a": "cobl", "s": "A avó gosta {de livros}.", "e": "O verbo «gostar» seleciona a preposição «de»."}, {"a": "cag", "s": "A carta foi escrita {pela avó}.", "e": "Na ativa, «A avó» é o sujeito que pratica a ação."}, {"a": "mgv", "s": "A avó leu uma receita {no jardim}.", "e": "Acrescenta informação não exigida pelo verbo «ler»."}, {"a": "suj", "s": "{O professor} leu um bilhete.", "e": "O verbo «leu» concorda com «O professor». É um único grupo nominal."}, {"a": "sc", "s": "{O professor e a Rita} leram um bilhete.", "e": "Há dois grupos nominais coordenados por «e»."}, {"a": "pred", "s": "O professor {leu um bilhete}.", "e": "O predicado inclui o verbo e o complemento direto."}, {"a": "voc", "s": "{Professor}, podes ler um bilhete?", "e": "É um chamamento, separado por vírgula."}, {"a": "cd", "s": "O professor leu {um bilhete}.", "e": "Podemos substituir «um bilhete» por «o»."}, {"a": "ci", "s": "O professor ofereceu um bilhete {à Rita}.", "e": "O destinatário pode ser substituído por «lhe»."}, {"a": "ps", "s": "O professor parecia {alegre}.", "e": "O verbo copulativo «parecia» liga o sujeito a uma característica."}, {"a": "cobl", "s": "O professor gosta {de teatro}.", "e": "O verbo «gostar» seleciona a preposição «de»."}, {"a": "cag", "s": "A carta foi escrita {pelo professor}.", "e": "Na ativa, «O professor» é o sujeito que pratica a ação."}, {"a": "mgv", "s": "O professor leu um bilhete {à tarde}.", "e": "Acrescenta informação não exigida pelo verbo «ler»."}];
+Q.forEach((q,i)=>{q.id=i;q.fn=q.a});
+const AN=[[["A Rita", "suj"], ["ofereceu", null], ["um livro", "cd"], ["ao João.", "ci"]], [["O João", "suj"], ["ofereceu", null], ["uma carta", "cd"], ["à Inês.", "ci"]], [["A Inês", "suj"], ["ofereceu", null], ["um poema", "cd"], ["ao Miguel.", "ci"]], [["O Miguel", "suj"], ["ofereceu", null], ["uma notícia", "cd"], ["à Leonor.", "ci"]], [["A Leonor", "suj"], ["ofereceu", null], ["um conto", "cd"], ["ao Pedro.", "ci"]], [["O Pedro", "suj"], ["ofereceu", null], ["uma mensagem", "cd"], ["à Sofia.", "ci"]], [["A Sofia", "suj"], ["ofereceu", null], ["uma história", "cd"], ["ao Tomás.", "ci"]], [["O Tomás", "suj"], ["ofereceu", null], ["um texto", "cd"], ["à Marta.", "ci"]], [["A Marta", "suj"], ["ofereceu", null], ["uma lenda", "cd"], ["ao Rui.", "ci"]], [["O Rui", "suj"], ["ofereceu", null], ["um recado", "cd"], ["à avó.", "ci"]], [["A avó", "suj"], ["ofereceu", null], ["uma receita", "cd"], ["ao professor.", "ci"]], [["O professor", "suj"], ["ofereceu", null], ["um bilhete", "cd"], ["à Rita.", "ci"]], [["A Rita", "suj"], ["leu", null], ["um livro", "cd"], ["na biblioteca.", "mgv"]], [["O João", "suj"], ["gosta", null], ["de música.", "cobl"]], [["A Inês", "suj"], ["leu", null], ["um poema", "cd"], ["na biblioteca.", "mgv"]], [["O Miguel", "suj"], ["gosta", null], ["de música.", "cobl"]], [["A Leonor", "suj"], ["leu", null], ["um conto", "cd"], ["na biblioteca.", "mgv"]], [["O Pedro", "suj"], ["gosta", null], ["de música.", "cobl"]], [["A Sofia", "suj"], ["leu", null], ["uma história", "cd"], ["na biblioteca.", "mgv"]], [["O Tomás", "suj"], ["gosta", null], ["de música.", "cobl"]], [["A Rita e o João", "sc"], ["leram", null], ["um conto.", "cd"]], [["Mãe,", "voc"], ["o Pedro", "suj"], ["telefonou", null], ["ao avô.", "ci"]], [["A Inês", "suj"], ["está", null], ["feliz.", "ps"]], [["O bolo", "suj"], ["foi feito", null], ["pela avó.", "cag"]]];
+const ANF=F.filter(f=>f.id!=="pred").map(f=>f.id);
+/* Armazenamento local (opcional) */
+const KEY='fs2c_v1';let S={st:{},err:[]};
+try{const r=localStorage.getItem(KEY);if(r)S=Object.assign(S,JSON.parse(r))}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const rec=(fn,ok,qid)=>{const o=S.st[fn]||(S.st[fn]={ok:0,n:0});o.n++;if(ok)o.ok++;if(qid!=null){S.err=S.err.filter(x=>x!==qid);if(!ok)S.err.push(qid)}save()};
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const $=id=>document.getElementById(id);
+
+/* Início: níveis */
+$('levels').innerHTML=Object.keys(LV).map(l=>`<div class="lv"><h3>${LV[l]}</h3><ul>${F.filter(f=>f.lv===l).map(f=>`<li><a href="#aprender" data-go="${f.id}">${f.n}</a></li>`).join('')}</ul></div>`).join('');
+document.addEventListener('click',ev=>{const a=ev.target.closest('[data-go]');if(a){cur=a.dataset.go;}});
+
+/* Aprender */
+let cur='suj';
+const renderSide=()=>{$('side').innerHTML=Object.keys(LV).map(l=>`<h4>${LV[l]}</h4>`+F.filter(f=>f.lv===l).map(f=>`<button style="--c:${C[f.id]}" aria-pressed="${f.id===cur}" data-fn="${f.id}">${f.n}</button>`).join('')).join('')};
+const renderCard=()=>{const f=FM[cur],c=C[f.id];
+$('card').innerHTML=`<div class="card" style="--c:${c}"><div class="tags"><span class="tag">${LV[f.lv]}</span><span class="tag">${YR[f.y]}</span></div>
+<h2>${f.n}</h2><p class="def">${f.d}</p>
+<h3>Como identificar</h3><ol>${f.t.map(x=>`<li>${esc(x)}</li>`).join('')}</ol>
+<h3>Exemplos</h3><div class="exs">${f.e.map(x=>`<div class="ex">${hl(x,c)}</div>`).join('')}</div>
+<h3>Atenção</h3>${f.k.map(x=>`<div class="trap">${esc(x)}</div>`).join('')}
+<div class="row">${Q.some(q=>q.fn===f.id)?`<button class="pri" data-train="${f.id}">Treinar esta função</button>`:''}</div></div>`};
+$('side').addEventListener('click',e=>{const b=e.target.closest('[data-fn]');if(!b)return;cur=b.dataset.fn;renderSide();renderCard();$('card').scrollIntoView({block:'start',behavior:'smooth'})});
+$('card').addEventListener('click',e=>{const b=e.target.closest('[data-train]');if(!b)return;$('fFn').value=b.dataset.train;$('fYear').value='all';location.hash='treinar';newRound()});
+
+/* Treinar */
+$('fYear').innerHTML='<option value="all">Todos</option>'+Object.entries(YR).map(([k,v])=>`<option value="${k}">${v}</option>`).join('');
+$('fFn').innerHTML='<option value="all">Todas</option>'+F.filter(f=>Q.some(q=>q.fn===f.id)).map(f=>`<option value="${f.id}">${f.n}</option>`).join('');
+let R=null;
+const pool=()=>{const y=$('fYear').value,fn=$('fFn').value;return Q.filter(q=>(fn==='all'||q.fn===fn)&&(y==='all'||y==='a6'||FM[q.fn].y===y))};
+const upCount=()=>{const n=pool().length;$('fCount').textContent=n?`${n} exercícios disponíveis${n<+$("length").value?` (a ronda terá ${n})`:''}`:'Sem exercícios para esta combinação'};
+['fYear','fFn','length'].forEach(id=>$(id).addEventListener('change',upCount));
+const mkOpts=q=>{if(q.q)return q.o.map((t,i)=>({t,ok:i===q.a}));const d=shuf(F.filter(f=>f.id!==q.a && ($("fYear").value!=="base"||f.y==="base")).map(f=>f.id)).slice(0,$("mode").checked?2:3);return shuf([q.a,...d]).map(id=>({t:FM[id].n,ok:id===q.a}))};
+function newRound(list){upCount();const p=list||pool();if(!p.length){$('quiz').innerHTML='<div class="qbox"><p>Não há exercícios com estes filtros. Escolhe outra combinação.</p></div>';return}
+R={qs:shuf(p).slice(0,+$("length").value),i:0,ok:0,done:false};R.qs.forEach(q=>q.opts=mkOpts(q));showQ()}
+function showQ(){const q=R.qs[R.i],c=C[q.fn];
+$('quiz').innerHTML=`<div class="qbox"><div class="qhead"><span>Pergunta ${R.i+1} de ${R.qs.length}</span><span>${R.ok} certa(s)</span></div><div class="meter"><i style="width:${R.i/R.qs.length*100}%"></i></div>
+<p class="qs">${q.q?esc(q.q):hl(q.s,"#64748b")}</p>${q.q?'':'<p class="muted small" style="margin-top:-8px">Qual é a função do constituinte sublinhado?</p>'}
+<div class="opts">${q.opts.map((o,i)=>`<button data-o="${i}">${esc(o.t)}</button>`).join('')}</div><div id="fb"></div></div>`}
+$('quiz').addEventListener('click',e=>{const b=e.target.closest('[data-o]');
+if(b&&R&&!R.done){const q=R.qs[R.i],o=q.opts[+b.dataset.o];R.done=true;if(o.ok)R.ok++;rec(q.fn,o.ok,q.id);
+$('quiz').querySelectorAll('[data-o]').forEach((x,i)=>{x.disabled=true;if(q.opts[i].ok)x.classList.add('ok');else if(x===b)x.classList.add('no')});
+const right=q.opts.find(x=>x.ok).t;
+$('fb').innerHTML=`<div class="fb"><strong style="color:${o.ok?'var(--ok)':'var(--bad)'}">${o.ok?'Certo!':'Ainda não. Resposta: '+esc(right)}</strong>${esc(q.e)}</div><div class="row"><button class="pri" id="next">${R.i+1<R.qs.length?'Próxima':'Ver resultado'}</button>${q.q?'':`<button data-see="${q.fn}">Rever a ficha</button>`}</div>`;
+$('next').focus();return}
+if(e.target.id==='next'){R.i++;R.done=false;if(R.i<R.qs.length)showQ();else endRound();return}
+const s=e.target.closest('[data-see]');if(s){cur=s.dataset.see;location.hash='aprender'}
+if(e.target.id==='again')newRound()});
+function endRound(){const n=R.qs.length,p=Math.round(R.ok/n*100);
+$('quiz').innerHTML=`<div class="qbox"><p class="muted">Resultado da ronda</p><div class="big">${R.ok}/${n}</div><p>${p>=90?'Excelente domínio.':p>=70?'Bom trabalho. Revê as explicações das que falhaste.':'Vale a pena rever as fichas e tentar de novo.'}</p><div class="row"><button class="pri" id="again">Outra ronda</button><a href="#progresso" style="padding:10px 16px;border:1px solid var(--line);border-radius:10px;color:inherit;text-decoration:none">Ver progresso</a></div></div>`}
+$('start').addEventListener('click',()=>newRound());
+$('revErr').addEventListener('click',()=>{const l=pool().filter(q=>S.err.includes(q.id));if(!l.length){$('quiz').innerHTML='<div class="qbox"><p>Não tens erros por rever. Faz uma ronda primeiro.</p></div>';return}newRound(l)});
+
+/* Analisar */
+let ai=0; const availableAn=()=>AN.filter(s=>$('anYear').value!=='base'||s.every(([t,f])=>!f||FM[f].y==='base')); $('anYear').onchange=()=>{ai=0;showAn()};
+function showAn(){const s=availableAn()[ai];
+$('anBox').innerHTML=`<div class="qhead"><span>Frase ${ai+1} de ${availableAn().length}</span></div><div class="sent">${s.map(([t,f],i)=>f?`<div class="cons" data-i="${i}" style="--c:var(--line)"><b>${esc(t)}</b><select aria-label="Função de ${esc(t)}"><option value="">função…</option>${ANF.filter(id=>$("anYear").value!=="base"||FM[id].y==="base").map(id=>`<option value="${id}">${FM[id].n}</option>`).join('')}</select><span class="sol"></span></div>`:`<div class="cons fixed"><b>${esc(t)}</b><small style="color:#7a8394">verbo</small></div>`).join('')}</div>
+<label>Predicado: <select id="predPick"><option value="">Seleciona</option>${shuf([...new Set([s.filter(([t,f])=>!f||!["suj","sc","voc"].includes(f)).map(([t])=>t).join(" "),s.find(([t,f])=>!f)[0],s.find(([t,f])=>f==="suj"||f==="sc")[0]])]).map(t=>`<option>${esc(t)}</option>`).join("")}</select></label><div class="row"><button class="pri" id="chk">Verificar</button><button id="anPrev">Anterior</button><button id="anNext">Seguinte</button></div><p id="anMsg" class="note"></p>`}
+$('anBox').addEventListener('click',e=>{
+if(e.target.id==='anNext'){ai=(ai+1)%availableAn().length;showAn()}
+if(e.target.id==='anPrev'){ai=(ai-1+availableAn().length)%availableAn().length;showAn()}
+if(e.target.id==='chk'){const s=availableAn()[ai];let ok=0,tot=0,miss=0; if([...$('anBox').querySelectorAll('select')].some(x=>!x.value)){$('anMsg').textContent='Completa todas as respostas.';return;} const pred=s.filter(([t,f])=>!f||!['suj','sc','voc'].includes(f)).map(([t])=>t).join(' '); const goodPred=$('predPick').value===pred;tot++;if(goodPred)ok++;rec('pred',goodPred,null); $('chk').disabled=true;
+$('anBox').querySelectorAll('.cons[data-i]').forEach(el=>{const f=s[+el.dataset.i][1],v=el.querySelector('select').value;tot++;el.classList.remove('ok','no');if(!v){miss++;return}const good=v===f;if(good)ok++;rec(f,good,null);el.classList.add(good?'ok':'no');el.querySelector('.sol').textContent=good?'certo':'é '+FM[f].n.toLowerCase()});
+$('anMsg').textContent=miss?`Faltam ${miss} constituinte(s) por classificar.`:`${ok} de ${tot} certos. Predicado: ${pred}. ${ok===tot?' Frase bem analisada!':' Abre a ficha da função que falhaste em «Aprender».'}`}});
+
+/* Progresso */
+function showProg(){const rows=F;const tot=rows.reduce((a,f)=>a+(S.st[f.id]?.n||0),0),ok=rows.reduce((a,f)=>a+(S.st[f.id]?.ok||0),0);
+$('pSum').textContent=tot?`${ok} respostas certas em ${tot} (${Math.round(ok/tot*100)}%). Guardado apenas neste dispositivo.`:'Ainda não há respostas registadas. O progresso fica guardado apenas neste dispositivo.';
+$('stats').innerHTML=rows.map(f=>{const o=S.st[f.id]||{ok:0,n:0},p=o.n?Math.round(o.ok/o.n*100):0;return`<div class="st" style="--c:${C[f.id]}"><span>${f.n}</span><div class="bar"><i style="width:${p}%"></i></div><span>${o.n?`${o.ok}/${o.n} · ${p}%`:"Por treinar"}</span></div>`}).join('')}
+$('reset').addEventListener('click',()=>{const b=$('reset');if(b.dataset.c){S={st:{},err:[]};save();showProg();b.textContent='Apagar progresso';delete b.dataset.c}else{b.dataset.c=1;b.textContent='Tens a certeza? Carrega outra vez'}});
+
+/* Rotas */
+const V=['inicio','aprender','treinar','analisar','progresso','instalar'];
+function route(){const h=location.hash.slice(1),v=V.includes(h)?h:'inicio';
+V.forEach(x=>$('v-'+x).classList.toggle('on',x===v));
+document.querySelectorAll('nav.tabs a').forEach(a=>{if(a.getAttribute('href')==='#'+v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+if(v==='aprender'){renderSide();renderCard()}
+if(v==='treinar'&&!R)newRound();
+if(v==='analisar')showAn();
+if(v==='progresso')showProg();
+window.scrollTo(0,0)}
+window.addEventListener('hashchange',route);route();
+}
+</script>
+</body>
+</html>
