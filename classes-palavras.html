@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Descobre as Palavras! — Português 2.º ciclo</title>
+
+<meta name="theme-color" content="#2f5bea">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Classes de palavras">
+
+
+<style>
+/* VOICE: caderno de gramática claro, paciente, rigoroso; fala com alunos de 12-15 anos.
+   IDEA: a frase analisada no quadro, com cada constituinte sublinhado a cor e etiquetado.
+   PICTURE: uma frase grande, desmontada em constituintes com parênteses coloridos.
+   COLOUR and TYPE: papel branco, tinta quase preta, cobalto dominante, coral de destaque; Literata + Inter.
+   LAYOUT: barra de separadores; cada vista é uma coluna de trabalho; fichas em grelha que empilha no telemóvel. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#12151c);--ink:light-dark(#171a22,#eceef3);--mute:light-dark(#5a6170,#a3aab8);--line:light-dark(#e3e6ec,#2a303c);--panel:light-dark(#f3f5f9,#1a1f29);--blue:light-dark(#2f5bea,#7d9bff);--coral:light-dark(#d9432a,#ff8a72);--ok:light-dark(#1e7a46,#5fd197);--bad:light-dark(#b3261e,#ff8a80)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Literata,Georgia,serif;line-height:1.1;text-wrap:balance;margin:0 0 .4em}
+h2{font-size:clamp(26px,3.4vw,34px)}h3{font-size:20px}
+button,select{font:inherit;color:inherit}
+button{cursor:pointer;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--bg);padding:8px 16px}
+button:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.pri{background:var(--blue);border-color:var(--blue);color:#fff;font-weight:600}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}.wrap{max-width:1180px;margin:0 auto}
+.muted{color:var(--mute)}.small{font-size:14px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<style>body:has(#mode:checked) .qs{font-size:30px} body:has(#mode:checked) .opts{grid-template-columns:1fr} .cons b{white-space:normal} select{max-width:100%} .qbox{max-width:1000px} .hero h1{max-width:23ch}</style><style>.an .cons select{width:150px;max-width:100%}.an .cons{max-width:100%}.an .sent{gap:20px}.hero h1{max-width:23ch}body:has(#mode:checked) .qs{font-size:30px}body:has(#mode:checked) .opts button{font-size:19px}</style></head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:12px;padding:8px max(5vw,16px);flex-wrap:wrap}
+.brand{font-family:Literata,serif;font-weight:700;font-size:19px;margin-right:auto;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.brand i{display:inline-block;width:22px;height:22px;border-radius:6px;background:var(--blue);position:relative}
+.brand i::after{content:"";position:absolute;left:4px;right:4px;bottom:5px;height:3px;background:#fff;border-radius:2px}
+nav.tabs{display:flex;gap:4px;overflow-x:auto}
+nav.tabs a{flex:none;text-decoration:none;color:var(--mute);padding:10px 14px;border-radius:10px;font-weight:500;min-height:44px;display:flex;align-items:center}
+nav.tabs a[aria-current=page]{background:var(--panel);color:var(--ink)}
+.mark{font-family:Inter,system-ui,sans-serif;font-weight:400;display:inline-flex;align-items:center;gap:6px;min-height:32px;padding:4px 10px;border:1px solid var(--line);border-radius:99px;font-size:13px;color:var(--mute);text-decoration:none;white-space:nowrap}
+.mark b{color:var(--ink);font-weight:600}.mark:hover{border-color:var(--blue)}
+</style>
+<header class="top"><div class="wrap">
+  <div class="brand"><i></i>Descobre as Palavras! · 2.º ciclo <a class="mark" href="https://jfborges.com/2026/12/10/funcoes-sintaticas-uma-app-para-desmontar-a-frase-app/" target="_blank" rel="noopener">Inspirada em <b>TIC, Educação e WEB</b></a></div>
+  <nav class="tabs" aria-label="Secções">
+    <a href="#inicio">Início</a><a href="#aprender">Aprender</a><a href="#treinar">Treinar</a><a href="#analisar">Analisar frases</a><a href="#progresso">Progresso</a><a href="#instalar">Instalar</a>
+  </nav>
+</div></header>
+
+<style>
+.view{display:none}.view.on{display:block}
+.hero{background:var(--panel)}
+.hero h1{font-size:clamp(34px,5vw,52px);max-width:16ch}
+.board{margin:28px 0 8px;background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:clamp(18px,3vw,36px);box-shadow:0 18px 40px -28px rgba(20,30,60,.45)}
+.sent{display:flex;flex-wrap:wrap;gap:14px 10px;align-items:flex-start;font-family:Literata,serif;font-size:clamp(20px,3vw,32px)}
+.cons{display:flex;flex-direction:column;align-items:center;gap:6px}
+.cons b{font-weight:600;padding:0 2px 6px;border-bottom:4px solid var(--c);white-space:nowrap}
+.cons small{font:600 12px/1.2 Inter,sans-serif;color:var(--c);text-align:center;max-width:12ch}
+.pdbar{margin-top:14px;display:flex;gap:10px;align-items:center;font-size:14px;color:var(--mute);flex-wrap:wrap}
+.pdbar span{display:inline-block;height:6px;border-radius:3px;background:var(--mute);opacity:.35}
+.cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.cta a{text-decoration:none}
+.levels{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:8px}
+.lv{border:1px solid var(--line);border-radius:14px;padding:18px}
+.lv h3{font-size:18px}.lv ul{margin:6px 0 0;padding-left:18px}
+.lv li a{color:inherit}
+</style>
+<main>
+<section class="view" id="v-inicio">
+  <div class="band hero"><div class="wrap">
+    <h1>Descobre a classe de cada palavra</h1>
+    <p class="muted" style="max-width:62ch;margin:0">Fichas, testes e exercícios para dominar as classes de palavras do 5.º e 6.º anos, com a terminologia do Dicionário Terminológico.</p>
+    <div class="board" aria-label="Exemplo de frase analisada">
+      <div class="sent" id="heroSent"></div><div class="pdbar">Cada palavra tem uma classe, determinada pelo seu uso na frase.</div>
+    </div>
+    <div class="cta"><a class="pri" href="#aprender" style="padding:12px 18px;border-radius:10px;color:#fff">Começar pelas fichas</a><a href="#treinar" style="padding:12px 18px;border-radius:10px;border:1px solid var(--line);color:inherit">Ir treinar</a></div>
+  </div></div>
+  <div class="band"><div class="wrap">
+    <h2>As dez classes de palavras</h2>
+    <p class="muted" style="max-width:66ch">Cada palavra pertence a uma classe. As classes abertas admitem novas palavras; as fechadas têm um conjunto mais limitado.</p>
+    <div class="levels" id="levels"></div>
+  </div></div>
+</section>
+
+<style>
+.learn{display:grid;grid-template-columns:260px minmax(0,1fr);gap:28px;align-items:start}
+.side{position:sticky;top:76px;max-height:calc(100vh - 96px);overflow:auto}
+.side h4{margin:14px 0 6px;font-size:13px;color:var(--mute);font-weight:600}
+.side button{display:block;width:100%;text-align:left;border:0;border-left:4px solid var(--c);border-radius:0 8px 8px 0;margin:2px 0;padding:8px 12px;background:transparent}
+.side button[aria-pressed=true]{background:var(--panel);font-weight:600}
+.card{border:1px solid var(--line);border-radius:18px;padding:clamp(18px,3vw,32px);border-top:8px solid var(--c)}
+.tags{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.tag{font-size:13px;padding:3px 10px;border-radius:99px;background:var(--panel);color:var(--mute)}
+.def{font-size:18px;max-width:68ch}
+.card h3{margin-top:22px}
+.card ol,.card ul{padding-left:20px;max-width:70ch}.card li{margin:6px 0}
+.exs{display:grid;gap:8px;margin-top:8px}
+.ex{font-family:Literata,serif;font-size:18px;background:var(--panel);border-radius:10px;padding:10px 14px}
+mark.t{background:transparent;color:inherit;border-bottom:3px solid var(--c,var(--blue));padding:0 1px;font-weight:600}
+.trap{border-left:4px solid var(--coral);background:var(--panel);border-radius:0 10px 10px 0;padding:10px 14px;margin:8px 0;max-width:72ch}
+@media(max-width:820px){.learn{grid-template-columns:1fr}.side{position:static;max-height:none;display:flex;gap:6px;overflow-x:auto}.side h4{display:none}.side button{flex:none;width:auto;border-left:0;border-bottom:4px solid var(--c);border-radius:8px 8px 0 0}}
+</style>
+<section class="view" id="v-aprender"><div class="band"><div class="wrap learn">
+  <aside class="side" id="side" aria-label="Classes"></aside>
+  <article id="card"></article>
+</div></div></section>
+
+<style>
+.filters{display:flex;gap:12px;flex-wrap:wrap;align-items:end;margin:14px 0 22px}
+.filters label{display:grid;gap:4px;font-size:14px;color:var(--mute)}
+select{min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--bg);padding:8px 12px;font-size:16px;max-width:100%}
+.qbox{border:1px solid var(--line);border-radius:18px;padding:clamp(18px,3vw,32px);max-width:860px}
+.qhead{display:flex;justify-content:space-between;gap:12px;color:var(--mute);font-size:14px;margin-bottom:10px;flex-wrap:wrap}
+.meter{height:6px;background:var(--panel);border-radius:3px;overflow:hidden;margin-bottom:18px}.meter i{display:block;height:100%;background:var(--blue);transition:width .3s}
+.qs{font-family:Literata,serif;font-size:clamp(20px,2.6vw,26px);line-height:1.35;margin:4px 0 18px}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+.opts button{text-align:left;padding:12px 16px;border-width:2px}
+.opts button.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 12%,transparent)}
+.opts button.no{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,transparent)}
+.fb{margin-top:18px;padding:14px 16px;border-radius:12px;background:var(--panel)}
+.fb strong{display:block;margin-bottom:4px}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.big{font-family:Literata,serif;font-size:clamp(48px,8vw,72px);line-height:1}
+</style>
+<section class="view" id="v-treinar"><div class="band"><div class="wrap">
+  <h2>Treinar</h2>
+  <p class="muted" style="max-width:64ch;margin:0">Identifica a classe ou subclasse da palavra. Cada ronda tem 5, 10 ou 20 perguntas sorteadas entre os exercícios do filtro escolhido; depois de responder, lê sempre a explicação.</p>
+  <div class="filters">
+    <label>Ano / nível<select id="fYear"></select></label>
+    <label>Classe<select id="fFn"></select></label>
+    <label><span>Modo simplificado</span><input type="checkbox" id="mode"></label><label>Número de questões<select id="length"><option>10</option><option>20</option><option>5</option></select></label><button class="pri" id="start">Nova ronda</button>
+    <button id="revErr">Rever os meus erros</button>
+    <span class="muted small" id="fCount" aria-live="polite"></span>
+  </div>
+  <div id="quiz"></div>
+</div></div></section>
+
+<style>
+.an .sent{font-size:clamp(19px,2.6vw,26px);gap:16px 12px;margin:10px 0 6px}
+.an .cons select{font-size:14px;min-height:40px;padding:6px 8px;max-width:190px}
+.an .cons.ok b{border-color:var(--ok)}.an .cons.no b{border-color:var(--bad)}
+.an .cons.fixed b{border-color:#7a8394}
+.an .cons .sol{font:600 12px/1.2 Inter,sans-serif;text-align:center;max-width:16ch}
+.an .cons.no .sol{color:var(--bad)}.an .cons.ok .sol{color:var(--ok)}
+.note{font-size:15px;color:var(--mute);max-width:70ch}
+</style>
+<section class="view" id="v-analisar"><div class="band"><div class="wrap">
+  <h2>Analisar frases</h2>
+  <p class="muted" style="max-width:66ch;margin:0">Classifica cada palavra da frase. Depois verifica as respostas.</p>
+  <label>Ano <select id="anYear"><option value="base">5.º ano</option><option value="a6">6.º ano</option></select></label><div class="qbox an" style="margin-top:20px" id="anBox"></div>
+</div></div></section>
+
+<style>
+.stats{display:grid;gap:10px;max-width:760px;margin-top:16px}
+.st{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr) 5.5em;gap:12px;align-items:center}
+.st .bar{height:12px;background:var(--panel);border-radius:6px;overflow:hidden}.st .bar i{display:block;height:100%;background:var(--c)}
+.st span:last-child{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;font-size:14px}
+@media(max-width:600px){.st{grid-template-columns:minmax(0,1fr) 5em}.st .bar{grid-column:1/-1;grid-row:2}}
+.steps{max-width:70ch;padding-left:20px}.steps li{margin:8px 0}
+.foot{border-top:1px solid var(--line);font-size:14px;color:var(--mute)}
+.foot a{color:inherit}
+</style>
+<section class="view" id="v-progresso"><div class="band"><div class="wrap">
+  <h2>O meu progresso</h2>
+  <p class="muted" style="max-width:64ch;margin:0" id="pSum">Fica guardado apenas neste dispositivo e neste navegador.</p>
+  <div class="stats" id="stats"></div>
+  <div class="row"><button id="reset">Apagar progresso</button></div>
+</div></div></section>
+
+<section class="view" id="v-instalar"><div class="band"><div class="wrap">
+  <h2>Instalar no computador ou no tablet</h2>
+  <p class="muted" style="max-width:66ch">A aplicação abre num navegador, sem precisar de instalação. Podes criar um atalho para facilitar o acesso. As opções para tablets abaixo destinam-se à versão publicada na Internet.</p>
+  <h3>iPad (Safari)</h3>
+  <ol class="steps"><li>Abre a ligação da app no Safari.</li><li>Toca em <b>Partilhar</b> (quadrado com seta para cima).</li><li>Escolhe <b>Adicionar ao ecrã principal</b> e confirma.</li></ol>
+  <h3>Tablet Android (Chrome)</h3>
+  <ol class="steps"><li>Abre a ligação no Chrome.</li><li>Toca no menu <b>⋮</b>.</li><li>Escolhe <b>Adicionar ao ecrã principal</b> (ou <b>Instalar app</b>).</li></ol>
+  <h3>Computador Windows — ficheiro HTML descarregado</h3>
+  <ol class="steps"><li>Guarda o ficheiro HTML numa pasta permanente, por exemplo, Documentos.</li><li>Clica com o botão direito do rato sobre o ficheiro e escolhe <b>Abrir com → Google Chrome</b> (ou Microsoft Edge).</li><li>Para criar um atalho, clica novamente com o botão direito sobre o ficheiro. Se necessário, escolhe <b>Mostrar mais opções</b> e depois <b>Enviar para → Ambiente de trabalho (criar atalho)</b>.</li><li>Abre a aplicação através desse atalho. Não apagues nem mudes de pasta o ficheiro original.</li></ol>
+  <h3>Computador — aplicação publicada na Internet</h3>
+  <p>Se a aplicação estiver publicada num site, abre a respetiva ligação no navegador. No Chrome ou Edge, podes criar um favorito com <b>Ctrl + D</b>. Se o navegador disponibilizar a opção de instalação de aplicações Web, também a podes utilizar. Essa opção pode não aparecer ao abrir um ficheiro HTML local.</p>
+  <p class="note">Não é necessário instalar a aplicação para a utilizar. O ficheiro HTML funciona sem ligação à Internet; o registo de progresso depende do armazenamento local do navegador. Mantém o mesmo ficheiro, localização e navegador para conservar os registos, quando esse armazenamento estiver disponível.</p>
+  <p class="note">Consulta a <a href="https://support.google.com/chrome/answer/9658361?hl=pt" target="_blank" rel="noopener">Ajuda do Google Chrome sobre aplicações Web</a>.</p>
+</div></div></section>
+</main>
+
+<footer class="band foot"><div class="wrap">
+  Terminologia: <a href="https://area.dge.mec.pt/GramaTICa/DT_2008.pdf">Dicionário Terminológico</a> (DGE, 2008). Progressão: Aprendizagens Essenciais de Português, 5.º e 6.º anos (DGE, julho de 2018). Os exemplos foram escolhidos para evitar casos em que as gramáticas divergem.
+  <p>Recurso pedagógico para o 2.º ciclo · Prof.ª Cândida Vieira · <a href="https://dge.mec.pt/aprendizagens-essenciais-ensino-basico">Aprendizagens Essenciais</a></p><p style="margin:12px 0 0"><a class="mark" href="https://jfborges.com/2026/12/10/funcoes-sintaticas-uma-app-para-desmontar-a-frase-app/" target="_blank" rel="noopener">Inspiração visual: <b>TIC, Educação e WEB</b></a></p>
+</div></footer>
+
+<script>
+{
+const C={"nome": "#2f5bea", "det": "#157d86", "quant": "#a16b00", "adj": "#e4572e", "pron": "#8a4fff", "verb": "#2a8755", "adv": "#a33c72", "prep": "#526078", "conj": "#a34e28", "inter": "#0e8a91"};
+const LV={aberta:"Classes abertas",fechada:"Classes fechadas",inter:"Interjeição"};
+const YR={base:"5.º ano — consolidação",a6:"6.º ano — inclui revisão"};
+const F=[{"id": "nome", "n": "Nome", "lv": "aberta", "y": "base", "d": "Designa seres, objetos, lugares, sentimentos ou ideias.", "t": ["Pode ser próprio, comum ou comum coletivo. Experimenta colocar um determinante antes de um nome comum."], "e": ["A {Rita} leu um livro. (próprio)", "Visitámos {Olhão}. (próprio)", "O {gato} dorme. (comum)", "A {amizade} é importante. (comum)", "O {cardume} nadou. (comum coletivo)", "O {rebanho} descansou. (comum coletivo)", "A {mochila} caiu. (comum)", "A {turma} entrou. (comum coletivo)"], "k": ["Um nome coletivo no singular designa um conjunto."]}, {"id": "det", "n": "Determinante", "lv": "fechada", "y": "base", "d": "Acompanha o nome e ajuda a identificar aquilo de que falamos.", "t": ["Procura a palavra que acompanha o nome. Observa a concordância."], "e": ["{A} menina sorriu. (artigo definido)", "Vi {um} pássaro. (artigo indefinido)", "O {meu} livro caiu. (possessivo)", "{Este} livro é novo. (demonstrativo)", "{Que} livro leste? (interrogativo)", "{Certo} dia, choveu. (indefinido)", "A {nossa} escola abriu. (possessivo)", "{Aquela} casa é antiga. (demonstrativo)"], "k": ["Não confundas determinante com pronome: este pode substituir um grupo nominal."]}, {"id": "quant", "n": "Quantificador", "lv": "fechada", "y": "base", "d": "Indica quantidade ou número de elementos.", "t": ["O numeral cardinal indica uma quantidade exata. Distingue dois livros de segundo livro."], "e": ["Li {dois} livros. (numeral)", "Chegaram {três} alunos. (numeral)", "Comprei {quatro} lápis. (numeral)", "Vi {cinco} golfinhos. (numeral)", "Tenho {seis} cromos. (numeral)", "Trouxe {dez} folhas. (numeral)", "Há {sete} dias na semana. (numeral)", "A equipa marcou {oito} golos. (numeral)"], "k": ["Segundo é adjetivo numeral quando indica ordem; dois é quantificador numeral."]}, {"id": "adj", "n": "Adjetivo", "lv": "aberta", "y": "base", "d": "Caracteriza um nome ou indica a sua posição numa sequência.", "t": ["O qualificativo exprime características; o numeral ordinal indica ordem."], "e": ["O gato {preto} dorme. (qualificativo)", "A menina é {simpática}. (qualificativo)", "Li o {primeiro} capítulo. (numeral)", "O {segundo} aluno chegou. (numeral)", "As flores {amarelas} abriram. (qualificativo)", "O mar está {calmo}. (qualificativo)", "Subi ao {terceiro} andar. (numeral)", "A história foi {divertida}. (qualificativo)"], "k": ["O adjetivo concorda geralmente em género e número com o nome."]}, {"id": "pron", "n": "Pronome", "lv": "fechada", "y": "base", "d": "Pode representar uma pessoa ou substituir um grupo nominal.", "t": ["Verifica se a palavra está a ocupar o lugar de um grupo nominal."], "e": ["{Ela} chegou cedo. (pessoal)", "A Rita viu-{o}. (pessoal)", "{Isto} é bonito. (demonstrativo)", "O meu livro é novo; o {teu} é antigo. (possessivo)", "{Quem} chegou? (interrogativo)", "{Alguém} bateu à porta. (indefinido)", "{Ninguém} respondeu. (indefinido)", "O avô contou-{lhe} uma história. (pessoal)"], "k": ["Este livro: determinante. Este é novo: pronome."]}, {"id": "verb", "n": "Verbo", "lv": "aberta", "y": "base", "d": "Exprime ações, acontecimentos ou estados e varia em tempo, modo, pessoa e número.", "t": ["Experimenta mudar o tempo: leio, li, lerei."], "e": ["A Rita {escreveu} um conto. (principal)", "O cão {dormiu}. (principal)", "Os alunos {leram} o texto. (principal)", "O bebé {chorou}. (principal)", "A Rita {está} contente. (copulativo)", "O dia {parece} tranquilo. (copulativo)", "O João {tinha} lido o livro. (auxiliar)", "O bolo {foi} feito pela avó. (auxiliar)"], "k": ["No 6.º ano distingue principal, copulativo e auxiliar."]}, {"id": "adv", "n": "Advérbio", "lv": "aberta", "y": "base", "d": "Pode modificar um verbo, um adjetivo, outro advérbio ou uma frase.", "t": ["Observa o que acrescenta: tempo, lugar, modo, grau, negação ou outra informação."], "e": ["{Ontem} li um livro. (tempo)", "A mochila está {aqui}. (lugar)", "A Rita leu {devagar}. (modo)", "O livro é {muito} interessante. (quantidade e grau)", "Eu {não} faltei. (negação)", "{Sim}, aceito. (afirmação)", "{Onde} moras? (interrogativo)", "Chegarei {amanhã}. (tempo)"], "k": ["Não varia em género nem número. Tempo, lugar e modo são valores usados neste treino."]}, {"id": "prep", "n": "Preposição", "lv": "fechada", "y": "base", "d": "Estabelece relações entre palavras ou grupos de palavras.", "t": ["Reconhece palavras como a, de, em, com, por, para, sem, entre, sobre."], "e": ["Fui {com} a Rita. (simples)", "O livro é {de} poesia. (simples)", "Estudo {para} o teste. (simples)", "Saiu {sem} casaco. (simples)", "O gato saltou {sobre} a caixa. (simples)", "Passei {por} Lisboa. (simples)", "Vivo {em} Portugal. (simples)", "O livro ficou {entre} dois cadernos. (simples)"], "k": ["Do resulta de de + o; na resulta de em + a. São contrações, não apenas preposições."]}, {"id": "conj", "n": "Conjunção", "lv": "fechada", "y": "a6", "d": "Liga palavras, grupos de palavras ou orações.", "t": ["No 6.º ano distingue adição, oposição, tempo e causa."], "e": ["A Rita {e} o João leram. (coordenativa copulativa)", "Queria sair, {mas} chovia. (coordenativa adversativa)", "Saí {quando} tocou a campainha. (subordinativa temporal)", "Fiquei em casa {porque} chovia. (subordinativa causal)", "Li {e} escrevi. (coordenativa copulativa)", "Estudei, {mas} esqueci a resposta. (coordenativa adversativa)", "Sorri {quando} a vi. (subordinativa temporal)", "Corri {porque} estava atrasado. (subordinativa causal)"], "k": ["E acrescenta; mas contrapõe; quando indica tempo; porque introduz causa."]}, {"id": "inter", "n": "Interjeição", "lv": "inter", "y": "base", "d": "Exprime uma reação, emoção ou chamamento.", "t": ["É frequente em diálogos e pode surgir isolada, com ponto de exclamação."], "e": ["{Ai}! Magoei-me. (reação)", "{Ufa}! Acabei. (reação)", "{Oh}! Que surpresa! (reação)", "{Olá}! Tudo bem? (reação)", "{Psiu}! Ouve. (reação)", "{Ui}! Está frio! (reação)", "{Ah}! Já percebi. (reação)", "{Bravo}! Conseguimos. (reação)"], "k": ["O ponto de exclamação, por si só, não transforma uma palavra em interjeição."]}];
+const FM=Object.fromEntries(F.map(f=>[f.id,f]));
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const hl=(s,c)=>esc(s).replace(/\{(.+?)\}/g,(m,x)=>`<mark class="t" style="--c:${c}">${x}</mark>`);
+
+/* Exercícios: s = frase com {alvo}; a = resposta; e = explicação. Tipo q: pergunta com opções próprias. */
+const Q=[{"a": "nome", "fn": "nome", "y": "base", "s": "A {Rita} leu um livro.", "e": "Nome particular de uma pessoa.", "sub": "próprio"}, {"a": "nome", "fn": "nome", "y": "base", "s": "Visitámos {Olhão}.", "e": "Nome particular de uma cidade.", "sub": "próprio"}, {"a": "nome", "fn": "nome", "y": "base", "s": "O {gato} dorme.", "e": "Designa um animal sem o individualizar.", "sub": "comum"}, {"a": "nome", "fn": "nome", "y": "base", "s": "A {amizade} é importante.", "e": "Designa um sentimento.", "sub": "comum"}, {"a": "nome", "fn": "nome", "y": "base", "s": "O {cardume} nadou.", "e": "Designa um conjunto de peixes.", "sub": "comum coletivo"}, {"a": "nome", "fn": "nome", "y": "base", "s": "O {rebanho} descansou.", "e": "Designa um conjunto de animais.", "sub": "comum coletivo"}, {"a": "nome", "fn": "nome", "y": "base", "s": "A {mochila} caiu.", "e": "Designa um objeto.", "sub": "comum"}, {"a": "nome", "fn": "nome", "y": "base", "s": "A {turma} entrou.", "e": "Designa um conjunto de alunos.", "sub": "comum coletivo"}, {"a": "det", "fn": "det", "y": "base", "s": "{A} menina sorriu.", "e": "Identifica uma entidade determinada.", "sub": "artigo definido"}, {"a": "det", "fn": "det", "y": "base", "s": "Vi {um} pássaro.", "e": "Apresenta uma entidade não identificada.", "sub": "artigo indefinido"}, {"a": "det", "fn": "det", "y": "base", "s": "O {meu} livro caiu.", "e": "Indica posse e acompanha livro.", "sub": "possessivo"}, {"a": "det", "fn": "det", "y": "base", "s": "{Este} livro é novo.", "e": "Indica proximidade e acompanha livro.", "sub": "demonstrativo"}, {"a": "det", "fn": "det", "y": "base", "s": "{Que} livro leste?", "e": "Introduz uma pergunta e acompanha livro.", "sub": "interrogativo"}, {"a": "det", "fn": "det", "y": "a6", "s": "{Certo} dia, choveu.", "e": "Acompanha dia sem o identificar precisamente.", "sub": "indefinido"}, {"a": "det", "fn": "det", "y": "base", "s": "A {nossa} escola abriu.", "e": "Indica posse e acompanha escola.", "sub": "possessivo"}, {"a": "det", "fn": "det", "y": "base", "s": "{Aquela} casa é antiga.", "e": "Acompanha casa e indica distância.", "sub": "demonstrativo"}, {"a": "quant", "fn": "quant", "y": "base", "s": "Li {dois} livros.", "e": "Indica a quantidade exata.", "sub": "numeral"}, {"a": "quant", "fn": "quant", "y": "base", "s": "Chegaram {três} alunos.", "e": "Indica número de alunos.", "sub": "numeral"}, {"a": "quant", "fn": "quant", "y": "base", "s": "Comprei {quatro} lápis.", "e": "Indica quantidade.", "sub": "numeral"}, {"a": "quant", "fn": "quant", "y": "base", "s": "Vi {cinco} golfinhos.", "e": "Indica quantidade.", "sub": "numeral"}, {"a": "quant", "fn": "quant", "y": "base", "s": "Tenho {seis} cromos.", "e": "Indica quantidade.", "sub": "numeral"}, {"a": "quant", "fn": "quant", "y": "base", "s": "Trouxe {dez} folhas.", "e": "Indica quantidade.", "sub": "numeral"}, {"a": "quant", "fn": "quant", "y": "base", "s": "Há {sete} dias na semana.", "e": "Indica quantidade.", "sub": "numeral"}, {"a": "quant", "fn": "quant", "y": "base", "s": "A equipa marcou {oito} golos.", "e": "Indica quantidade.", "sub": "numeral"}, {"a": "adj", "fn": "adj", "y": "base", "s": "O gato {preto} dorme.", "e": "Caracteriza o gato.", "sub": "qualificativo"}, {"a": "adj", "fn": "adj", "y": "base", "s": "A menina é {simpática}.", "e": "Caracteriza a menina.", "sub": "qualificativo"}, {"a": "adj", "fn": "adj", "y": "base", "s": "Li o {primeiro} capítulo.", "e": "Indica ordem.", "sub": "numeral"}, {"a": "adj", "fn": "adj", "y": "base", "s": "O {segundo} aluno chegou.", "e": "Indica posição.", "sub": "numeral"}, {"a": "adj", "fn": "adj", "y": "base", "s": "As flores {amarelas} abriram.", "e": "Caracteriza as flores.", "sub": "qualificativo"}, {"a": "adj", "fn": "adj", "y": "base", "s": "O mar está {calmo}.", "e": "Caracteriza o mar.", "sub": "qualificativo"}, {"a": "adj", "fn": "adj", "y": "base", "s": "Subi ao {terceiro} andar.", "e": "Indica ordem.", "sub": "numeral"}, {"a": "adj", "fn": "adj", "y": "base", "s": "A história foi {divertida}.", "e": "Caracteriza a história.", "sub": "qualificativo"}, {"a": "pron", "fn": "pron", "y": "base", "s": "{Ela} chegou cedo.", "e": "Representa uma pessoa.", "sub": "pessoal"}, {"a": "pron", "fn": "pron", "y": "base", "s": "A Rita viu-{o}.", "e": "Substitui um grupo nominal.", "sub": "pessoal"}, {"a": "pron", "fn": "pron", "y": "base", "s": "{Isto} é bonito.", "e": "Aponta para algo sem acompanhar um nome.", "sub": "demonstrativo"}, {"a": "pron", "fn": "pron", "y": "base", "s": "O meu livro é novo; o {teu} é antigo.", "e": "Representa o teu livro.", "sub": "possessivo"}, {"a": "pron", "fn": "pron", "y": "base", "s": "{Quem} chegou?", "e": "Pergunta pela identidade de alguém.", "sub": "interrogativo"}, {"a": "pron", "fn": "pron", "y": "a6", "s": "{Alguém} bateu à porta.", "e": "Representa uma pessoa não identificada.", "sub": "indefinido"}, {"a": "pron", "fn": "pron", "y": "a6", "s": "{Ninguém} respondeu.", "e": "Refere ausência de pessoas.", "sub": "indefinido"}, {"a": "pron", "fn": "pron", "y": "base", "s": "O avô contou-{lhe} uma história.", "e": "Representa o destinatário.", "sub": "pessoal"}, {"a": "verb", "fn": "verb", "y": "base", "s": "A Rita {escreveu} um conto.", "e": "Exprime a ação principal.", "sub": "principal"}, {"a": "verb", "fn": "verb", "y": "base", "s": "O cão {dormiu}.", "e": "Exprime o acontecimento principal.", "sub": "principal"}, {"a": "verb", "fn": "verb", "y": "base", "s": "Os alunos {leram} o texto.", "e": "É o verbo principal.", "sub": "principal"}, {"a": "verb", "fn": "verb", "y": "base", "s": "O bebé {chorou}.", "e": "É o verbo principal.", "sub": "principal"}, {"a": "verb", "fn": "verb", "y": "a6", "s": "A Rita {está} contente.", "e": "Liga o sujeito a uma característica.", "sub": "copulativo"}, {"a": "verb", "fn": "verb", "y": "a6", "s": "O dia {parece} tranquilo.", "e": "Liga o sujeito a um estado.", "sub": "copulativo"}, {"a": "verb", "fn": "verb", "y": "a6", "s": "O João {tinha} lido o livro.", "e": "Forma um tempo composto com lido.", "sub": "auxiliar"}, {"a": "verb", "fn": "verb", "y": "a6", "s": "O bolo {foi} feito pela avó.", "e": "Forma a passiva com feito.", "sub": "auxiliar"}, {"a": "adv", "fn": "adv", "y": "base", "s": "{Ontem} li um livro.", "e": "Indica quando.", "sub": "tempo"}, {"a": "adv", "fn": "adv", "y": "base", "s": "A mochila está {aqui}.", "e": "Indica onde.", "sub": "lugar"}, {"a": "adv", "fn": "adv", "y": "base", "s": "A Rita leu {devagar}.", "e": "Indica como.", "sub": "modo"}, {"a": "adv", "fn": "adv", "y": "base", "s": "O livro é {muito} interessante.", "e": "Intensifica o adjetivo.", "sub": "quantidade e grau"}, {"a": "adv", "fn": "adv", "y": "base", "s": "Eu {não} faltei.", "e": "Nega a afirmação.", "sub": "negação"}, {"a": "adv", "fn": "adv", "y": "base", "s": "{Sim}, aceito.", "e": "Exprime afirmação.", "sub": "afirmação"}, {"a": "adv", "fn": "adv", "y": "base", "s": "{Onde} moras?", "e": "Introduz uma pergunta sobre lugar.", "sub": "interrogativo"}, {"a": "adv", "fn": "adv", "y": "base", "s": "Chegarei {amanhã}.", "e": "Indica quando.", "sub": "tempo"}, {"a": "prep", "fn": "prep", "y": "base", "s": "Fui {com} a Rita.", "e": "Liga elementos e indica companhia.", "sub": "simples"}, {"a": "prep", "fn": "prep", "y": "base", "s": "O livro é {de} poesia.", "e": "Liga livro a poesia.", "sub": "simples"}, {"a": "prep", "fn": "prep", "y": "base", "s": "Estudo {para} o teste.", "e": "Introduz finalidade.", "sub": "simples"}, {"a": "prep", "fn": "prep", "y": "base", "s": "Saiu {sem} casaco.", "e": "Indica ausência.", "sub": "simples"}, {"a": "prep", "fn": "prep", "y": "base", "s": "O gato saltou {sobre} a caixa.", "e": "Estabelece uma relação espacial.", "sub": "simples"}, {"a": "prep", "fn": "prep", "y": "base", "s": "Passei {por} Lisboa.", "e": "Estabelece uma relação de percurso.", "sub": "simples"}, {"a": "prep", "fn": "prep", "y": "base", "s": "Vivo {em} Portugal.", "e": "Introduz lugar.", "sub": "simples"}, {"a": "prep", "fn": "prep", "y": "base", "s": "O livro ficou {entre} dois cadernos.", "e": "Estabelece uma relação espacial.", "sub": "simples"}, {"a": "conj", "fn": "conj", "y": "a6", "s": "A Rita {e} o João leram.", "e": "Liga dois grupos nominais por adição.", "sub": "coordenativa copulativa"}, {"a": "conj", "fn": "conj", "y": "a6", "s": "Queria sair, {mas} chovia.", "e": "Introduz oposição.", "sub": "coordenativa adversativa"}, {"a": "conj", "fn": "conj", "y": "a6", "s": "Saí {quando} tocou a campainha.", "e": "Introduz uma oração temporal.", "sub": "subordinativa temporal"}, {"a": "conj", "fn": "conj", "y": "a6", "s": "Fiquei em casa {porque} chovia.", "e": "Introduz uma causa.", "sub": "subordinativa causal"}, {"a": "conj", "fn": "conj", "y": "a6", "s": "Li {e} escrevi.", "e": "Liga por adição.", "sub": "coordenativa copulativa"}, {"a": "conj", "fn": "conj", "y": "a6", "s": "Estudei, {mas} esqueci a resposta.", "e": "Introduz contraste.", "sub": "coordenativa adversativa"}, {"a": "conj", "fn": "conj", "y": "a6", "s": "Sorri {quando} a vi.", "e": "Introduz tempo.", "sub": "subordinativa temporal"}, {"a": "conj", "fn": "conj", "y": "a6", "s": "Corri {porque} estava atrasado.", "e": "Introduz causa.", "sub": "subordinativa causal"}, {"a": "inter", "fn": "inter", "y": "base", "s": "{Ai}! Magoei-me.", "e": "Exprime dor.", "sub": "reação"}, {"a": "inter", "fn": "inter", "y": "base", "s": "{Ufa}! Acabei.", "e": "Exprime alívio.", "sub": "reação"}, {"a": "inter", "fn": "inter", "y": "base", "s": "{Oh}! Que surpresa!", "e": "Exprime surpresa.", "sub": "reação"}, {"a": "inter", "fn": "inter", "y": "base", "s": "{Olá}! Tudo bem?", "e": "Exprime saudação.", "sub": "reação"}, {"a": "inter", "fn": "inter", "y": "base", "s": "{Psiu}! Ouve.", "e": "Exprime chamamento.", "sub": "reação"}, {"a": "inter", "fn": "inter", "y": "base", "s": "{Ui}! Está frio!", "e": "Exprime reação.", "sub": "reação"}, {"a": "inter", "fn": "inter", "y": "base", "s": "{Ah}! Já percebi.", "e": "Exprime compreensão.", "sub": "reação"}, {"a": "inter", "fn": "inter", "y": "base", "s": "{Bravo}! Conseguimos.", "e": "Exprime aprovação.", "sub": "reação"}, {"q": "Na frase «A Rita leu um livro.», qual é a subclasse de «Rita»?", "o": ["próprio", "comum", "comum coletivo"], "a": 0, "fn": "nome", "y": "base", "e": "Nome particular de uma pessoa."}, {"q": "Na frase «Visitámos Olhão.», qual é a subclasse de «Olhão»?", "o": ["próprio", "comum", "comum coletivo"], "a": 0, "fn": "nome", "y": "base", "e": "Nome particular de uma cidade."}, {"q": "Na frase «O gato dorme.», qual é a subclasse de «gato»?", "o": ["próprio", "comum", "comum coletivo"], "a": 1, "fn": "nome", "y": "base", "e": "Designa um animal sem o individualizar."}, {"q": "Na frase «A amizade é importante.», qual é a subclasse de «amizade»?", "o": ["próprio", "comum", "comum coletivo"], "a": 1, "fn": "nome", "y": "base", "e": "Designa um sentimento."}, {"q": "Na frase «O cardume nadou.», qual é a subclasse de «cardume»?", "o": ["próprio", "comum", "comum coletivo"], "a": 2, "fn": "nome", "y": "base", "e": "Designa um conjunto de peixes."}, {"q": "Na frase «O rebanho descansou.», qual é a subclasse de «rebanho»?", "o": ["próprio", "comum", "comum coletivo"], "a": 2, "fn": "nome", "y": "base", "e": "Designa um conjunto de animais."}, {"q": "Na frase «A mochila caiu.», qual é a subclasse de «mochila»?", "o": ["próprio", "comum", "comum coletivo"], "a": 1, "fn": "nome", "y": "base", "e": "Designa um objeto."}, {"q": "Na frase «A turma entrou.», qual é a subclasse de «turma»?", "o": ["próprio", "comum", "comum coletivo"], "a": 2, "fn": "nome", "y": "base", "e": "Designa um conjunto de alunos."}, {"q": "Na frase «A menina sorriu.», qual é a subclasse de «A»?", "o": ["artigo definido", "artigo indefinido", "possessivo", "demonstrativo", "interrogativo"], "a": 0, "fn": "det", "y": "base", "e": "Identifica uma entidade determinada."}, {"q": "Na frase «Vi um pássaro.», qual é a subclasse de «um»?", "o": ["artigo definido", "artigo indefinido", "possessivo", "demonstrativo", "interrogativo"], "a": 1, "fn": "det", "y": "base", "e": "Apresenta uma entidade não identificada."}, {"q": "Na frase «O meu livro caiu.», qual é a subclasse de «meu»?", "o": ["artigo definido", "artigo indefinido", "possessivo", "demonstrativo", "interrogativo"], "a": 2, "fn": "det", "y": "base", "e": "Indica posse e acompanha livro."}, {"q": "Na frase «Este livro é novo.», qual é a subclasse de «Este»?", "o": ["artigo definido", "artigo indefinido", "possessivo", "demonstrativo", "interrogativo"], "a": 3, "fn": "det", "y": "base", "e": "Indica proximidade e acompanha livro."}, {"q": "Na frase «Que livro leste?», qual é a subclasse de «Que»?", "o": ["artigo definido", "artigo indefinido", "possessivo", "demonstrativo", "interrogativo"], "a": 4, "fn": "det", "y": "base", "e": "Introduz uma pergunta e acompanha livro."}, {"q": "Na frase «Certo dia, choveu.», qual é a subclasse de «Certo»?", "o": ["artigo definido", "artigo indefinido", "possessivo", "demonstrativo", "interrogativo", "indefinido"], "a": 5, "fn": "det", "y": "a6", "e": "Acompanha dia sem o identificar precisamente."}, {"q": "Na frase «A nossa escola abriu.», qual é a subclasse de «nossa»?", "o": ["artigo definido", "artigo indefinido", "possessivo", "demonstrativo", "interrogativo"], "a": 2, "fn": "det", "y": "base", "e": "Indica posse e acompanha escola."}, {"q": "Na frase «Aquela casa é antiga.», qual é a subclasse de «Aquela»?", "o": ["artigo definido", "artigo indefinido", "possessivo", "demonstrativo", "interrogativo"], "a": 3, "fn": "det", "y": "base", "e": "Acompanha casa e indica distância."}, {"q": "Na frase «O gato preto dorme.», qual é a subclasse de «preto»?", "o": ["qualificativo", "numeral"], "a": 0, "fn": "adj", "y": "base", "e": "Caracteriza o gato."}, {"q": "Na frase «A menina é simpática.», qual é a subclasse de «simpática»?", "o": ["qualificativo", "numeral"], "a": 0, "fn": "adj", "y": "base", "e": "Caracteriza a menina."}, {"q": "Na frase «Li o primeiro capítulo.», qual é a subclasse de «primeiro»?", "o": ["qualificativo", "numeral"], "a": 1, "fn": "adj", "y": "base", "e": "Indica ordem."}, {"q": "Na frase «O segundo aluno chegou.», qual é a subclasse de «segundo»?", "o": ["qualificativo", "numeral"], "a": 1, "fn": "adj", "y": "base", "e": "Indica posição."}, {"q": "Na frase «As flores amarelas abriram.», qual é a subclasse de «amarelas»?", "o": ["qualificativo", "numeral"], "a": 0, "fn": "adj", "y": "base", "e": "Caracteriza as flores."}, {"q": "Na frase «O mar está calmo.», qual é a subclasse de «calmo»?", "o": ["qualificativo", "numeral"], "a": 0, "fn": "adj", "y": "base", "e": "Caracteriza o mar."}, {"q": "Na frase «Subi ao terceiro andar.», qual é a subclasse de «terceiro»?", "o": ["qualificativo", "numeral"], "a": 1, "fn": "adj", "y": "base", "e": "Indica ordem."}, {"q": "Na frase «A história foi divertida.», qual é a subclasse de «divertida»?", "o": ["qualificativo", "numeral"], "a": 0, "fn": "adj", "y": "base", "e": "Caracteriza a história."}, {"q": "Na frase «Ela chegou cedo.», qual é a subclasse de «Ela»?", "o": ["pessoal", "demonstrativo", "possessivo", "interrogativo"], "a": 0, "fn": "pron", "y": "base", "e": "Representa uma pessoa."}, {"q": "Na frase «A Rita viu-o.», qual é a subclasse de «o»?", "o": ["pessoal", "demonstrativo", "possessivo", "interrogativo"], "a": 0, "fn": "pron", "y": "base", "e": "Substitui um grupo nominal."}, {"q": "Na frase «Isto é bonito.», qual é a subclasse de «Isto»?", "o": ["pessoal", "demonstrativo", "possessivo", "interrogativo"], "a": 1, "fn": "pron", "y": "base", "e": "Aponta para algo sem acompanhar um nome."}, {"q": "Na frase «O meu livro é novo; o teu é antigo.», qual é a subclasse de «teu»?", "o": ["pessoal", "demonstrativo", "possessivo", "interrogativo"], "a": 2, "fn": "pron", "y": "base", "e": "Representa o teu livro."}, {"q": "Na frase «Quem chegou?», qual é a subclasse de «Quem»?", "o": ["pessoal", "demonstrativo", "possessivo", "interrogativo"], "a": 3, "fn": "pron", "y": "base", "e": "Pergunta pela identidade de alguém."}, {"q": "Na frase «Alguém bateu à porta.», qual é a subclasse de «Alguém»?", "o": ["pessoal", "demonstrativo", "possessivo", "interrogativo", "indefinido"], "a": 4, "fn": "pron", "y": "a6", "e": "Representa uma pessoa não identificada."}, {"q": "Na frase «Ninguém respondeu.», qual é a subclasse de «Ninguém»?", "o": ["pessoal", "demonstrativo", "possessivo", "interrogativo", "indefinido"], "a": 4, "fn": "pron", "y": "a6", "e": "Refere ausência de pessoas."}, {"q": "Na frase «O avô contou-lhe uma história.», qual é a subclasse de «lhe»?", "o": ["pessoal", "demonstrativo", "possessivo", "interrogativo"], "a": 0, "fn": "pron", "y": "base", "e": "Representa o destinatário."}, {"q": "Na frase «A Rita está contente.», qual é a subclasse de «está»?", "o": ["principal", "copulativo", "auxiliar"], "a": 1, "fn": "verb", "y": "a6", "e": "Liga o sujeito a uma característica."}, {"q": "Na frase «O dia parece tranquilo.», qual é a subclasse de «parece»?", "o": ["principal", "copulativo", "auxiliar"], "a": 1, "fn": "verb", "y": "a6", "e": "Liga o sujeito a um estado."}, {"q": "Na frase «O João tinha lido o livro.», qual é a subclasse de «tinha»?", "o": ["principal", "copulativo", "auxiliar"], "a": 2, "fn": "verb", "y": "a6", "e": "Forma um tempo composto com lido."}, {"q": "Na frase «O bolo foi feito pela avó.», qual é a subclasse de «foi»?", "o": ["principal", "copulativo", "auxiliar"], "a": 2, "fn": "verb", "y": "a6", "e": "Forma a passiva com feito."}, {"q": "Na frase «Ontem li um livro.», qual é a subclasse de «Ontem»?", "o": ["tempo", "lugar", "modo", "quantidade e grau", "negação", "afirmação", "interrogativo"], "a": 0, "fn": "adv", "y": "base", "e": "Indica quando."}, {"q": "Na frase «A mochila está aqui.», qual é a subclasse de «aqui»?", "o": ["tempo", "lugar", "modo", "quantidade e grau", "negação", "afirmação", "interrogativo"], "a": 1, "fn": "adv", "y": "base", "e": "Indica onde."}, {"q": "Na frase «A Rita leu devagar.», qual é a subclasse de «devagar»?", "o": ["tempo", "lugar", "modo", "quantidade e grau", "negação", "afirmação", "interrogativo"], "a": 2, "fn": "adv", "y": "base", "e": "Indica como."}, {"q": "Na frase «O livro é muito interessante.», qual é a subclasse de «muito»?", "o": ["tempo", "lugar", "modo", "quantidade e grau", "negação", "afirmação", "interrogativo"], "a": 3, "fn": "adv", "y": "base", "e": "Intensifica o adjetivo."}, {"q": "Na frase «Eu não faltei.», qual é a subclasse de «não»?", "o": ["tempo", "lugar", "modo", "quantidade e grau", "negação", "afirmação", "interrogativo"], "a": 4, "fn": "adv", "y": "base", "e": "Nega a afirmação."}, {"q": "Na frase «Sim, aceito.», qual é a subclasse de «Sim»?", "o": ["tempo", "lugar", "modo", "quantidade e grau", "negação", "afirmação", "interrogativo"], "a": 5, "fn": "adv", "y": "base", "e": "Exprime afirmação."}, {"q": "Na frase «Onde moras?», qual é a subclasse de «Onde»?", "o": ["tempo", "lugar", "modo", "quantidade e grau", "negação", "afirmação", "interrogativo"], "a": 6, "fn": "adv", "y": "base", "e": "Introduz uma pergunta sobre lugar."}, {"q": "Na frase «Chegarei amanhã.», qual é a subclasse de «amanhã»?", "o": ["tempo", "lugar", "modo", "quantidade e grau", "negação", "afirmação", "interrogativo"], "a": 0, "fn": "adv", "y": "base", "e": "Indica quando."}, {"q": "Na frase «A Rita e o João leram.», qual é a subclasse de «e»?", "o": ["coordenativa copulativa", "coordenativa adversativa", "subordinativa temporal", "subordinativa causal"], "a": 0, "fn": "conj", "y": "a6", "e": "Liga dois grupos nominais por adição."}, {"q": "Na frase «Queria sair, mas chovia.», qual é a subclasse de «mas»?", "o": ["coordenativa copulativa", "coordenativa adversativa", "subordinativa temporal", "subordinativa causal"], "a": 1, "fn": "conj", "y": "a6", "e": "Introduz oposição."}, {"q": "Na frase «Saí quando tocou a campainha.», qual é a subclasse de «quando»?", "o": ["coordenativa copulativa", "coordenativa adversativa", "subordinativa temporal", "subordinativa causal"], "a": 2, "fn": "conj", "y": "a6", "e": "Introduz uma oração temporal."}, {"q": "Na frase «Fiquei em casa porque chovia.», qual é a subclasse de «porque»?", "o": ["coordenativa copulativa", "coordenativa adversativa", "subordinativa temporal", "subordinativa causal"], "a": 3, "fn": "conj", "y": "a6", "e": "Introduz uma causa."}, {"q": "Na frase «Li e escrevi.», qual é a subclasse de «e»?", "o": ["coordenativa copulativa", "coordenativa adversativa", "subordinativa temporal", "subordinativa causal"], "a": 0, "fn": "conj", "y": "a6", "e": "Liga por adição."}, {"q": "Na frase «Estudei, mas esqueci a resposta.», qual é a subclasse de «mas»?", "o": ["coordenativa copulativa", "coordenativa adversativa", "subordinativa temporal", "subordinativa causal"], "a": 1, "fn": "conj", "y": "a6", "e": "Introduz contraste."}, {"q": "Na frase «Sorri quando a vi.», qual é a subclasse de «quando»?", "o": ["coordenativa copulativa", "coordenativa adversativa", "subordinativa temporal", "subordinativa causal"], "a": 2, "fn": "conj", "y": "a6", "e": "Introduz tempo."}, {"q": "Na frase «Corri porque estava atrasado.», qual é a subclasse de «porque»?", "o": ["coordenativa copulativa", "coordenativa adversativa", "subordinativa temporal", "subordinativa causal"], "a": 3, "fn": "conj", "y": "a6", "e": "Introduz causa."}, {"q": "Na frase «O livro do João caiu.», que palavras formam «do»?", "o": ["de + o", "em + o", "por + o"], "a": 0, "fn": "prep", "y": "base", "e": "A contração resulta de de + o."}, {"q": "Na frase «A Rita está na escola.», que palavras formam «na»?", "o": ["de + a", "em + a", "a + a"], "a": 1, "fn": "prep", "y": "base", "e": "A contração resulta de em + a."}, {"q": "Na frase «Passei pelo jardim.», que palavras formam «pelo»?", "o": ["por + o", "para + o", "de + o"], "a": 0, "fn": "prep", "y": "base", "e": "A contração resulta de por + o."}, {"q": "Na frase «Entreguei o livro à Rita.», que palavras formam «à»?", "o": ["em + a", "a + a", "de + a"], "a": 1, "fn": "prep", "y": "base", "e": "A contração resulta de a + a."}];
+Q.forEach((q,i)=>q.id=i);
+const AN=[[["A", "det"], ["Rita", "nome"], ["leu", "verb"], ["dois", "quant"], ["livros", "nome"], ["interessantes", "adj"], ["ontem.", "adv"]], [["O", "det"], ["gato", "nome"], ["preto", "adj"], ["dorme", "verb"], ["aqui.", "adv"]], [["Ela", "pron"], ["escreveu", "verb"], ["uma", "det"], ["carta", "nome"], ["bonita.", "adj"]], [["Olá", "inter"], ["A", "det"], ["turma", "nome"], ["chegou", "verb"], ["cedo.", "adv"]], [["Este", "det"], ["aluno", "nome"], ["trouxe", "verb"], ["três", "quant"], ["lápis.", "nome"]], [["Eu", "pron"], ["estudo", "verb"], ["com", "prep"], ["atenção.", "nome"]], [["O", "det"], ["primeiro", "adj"], ["capítulo", "nome"], ["terminou", "verb"], ["ontem.", "adv"]], [["A", "det"], ["avó", "nome"], ["contou", "verb"], ["uma", "det"], ["história", "nome"], ["divertida.", "adj"]], [["Nós", "pron"], ["vimos", "verb"], ["quatro", "quant"], ["golfinhos.", "nome"]], [["Ai", "inter"], ["O", "det"], ["copo", "nome"], ["caiu.", "verb"]], [["Aquele", "det"], ["pássaro", "nome"], ["voa", "verb"], ["muito", "adv"], ["alto.", "adv"]], [["Quem", "pron"], ["trouxe", "verb"], ["o", "det"], ["livro", "nome"]], [["A", "det"], ["Rita", "nome"], ["e", "conj"], ["o", "det"], ["João", "nome"], ["estudaram.", "verb"]], [["Eu", "pron"], ["queria", "verb"], ["sair", "verb"], ["mas", "conj"], ["chovia.", "verb"]], [["Alguém", "pron"], ["bateu", "verb"], ["ontem.", "adv"]], [["O", "det"], ["céu", "nome"], ["estava", "verb"], ["cinzento.", "adj"]], [["A", "det"], ["Ana", "nome"], ["tinha", "verb"], ["lido", "verb"], ["dois", "quant"], ["contos.", "nome"]], [["Fiquei", "verb"], ["porque", "conj"], ["chovia.", "verb"]], [["O", "det"], ["bolo", "nome"], ["foi", "verb"], ["feito", "verb"], ["ontem.", "adv"]], [["Sorri", "verb"], ["quando", "conj"], ["chegaste.", "verb"]]];
+const ANF=F.map(f=>f.id);
+/* Armazenamento local (opcional) */
+const KEY='classes2c_v1';let S={st:{},err:[]};
+try{const r=localStorage.getItem(KEY);if(r)S=Object.assign(S,JSON.parse(r))}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const rec=(fn,ok,qid)=>{const o=S.st[fn]||(S.st[fn]={ok:0,n:0});o.n++;if(ok)o.ok++;if(qid!=null){S.err=S.err.filter(x=>x!==qid);if(!ok)S.err.push(qid)}save()};
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const $=id=>document.getElementById(id);
+
+/* Início: níveis */
+$('heroSent').innerHTML=[['A','det'],['Rita','nome'],['leu','verb'],['dois','quant'],['livros','nome'],['interessantes','adj'],['ontem.','adv']].map(([w,id])=>`<div class="cons" style="--c:${C[id]}"><b>${w}</b><small>${FM[id].n}</small></div>`).join('');
+$('levels').innerHTML=Object.keys(LV).map(l=>`<div class="lv"><h3>${LV[l]}</h3><ul>${F.filter(f=>f.lv===l).map(f=>`<li><a href="#aprender" data-go="${f.id}">${f.n}</a></li>`).join('')}</ul></div>`).join('');
+document.addEventListener('click',ev=>{const a=ev.target.closest('[data-go]');if(a){cur=a.dataset.go;}});
+
+/* Aprender */
+let cur='nome';
+const renderSide=()=>{$('side').innerHTML=['all'].map(l=>`<h4>As dez classes</h4>`+F.map(f=>`<button style="--c:${C[f.id]}" aria-pressed="${f.id===cur}" data-fn="${f.id}">${f.n}</button>`).join('')).join('')};
+const renderCard=()=>{const f=FM[cur],c=C[f.id];
+$('card').innerHTML=`<div class="card" style="--c:${c}"><div class="tags"><span class="tag">${LV[f.lv]}</span><span class="tag">${f.y==='a6'?'6.º ano':'5.º e 6.º anos'}</span></div>
+<h2>${f.n}</h2><p class="def">${f.d}</p>
+<h3>Como identificar</h3><ol>${f.t.map(x=>`<li>${esc(x)}</li>`).join('')}</ol>
+<h3>Exemplos</h3><div class="exs">${f.e.map(x=>`<div class="ex">${hl(x,c)}</div>`).join('')}</div>
+<h3>Atenção</h3>${f.k.map(x=>`<div class="trap">${esc(x)}</div>`).join('')}
+<div class="row">${Q.some(q=>q.fn===f.id)?`<button class="pri" data-train="${f.id}">Treinar esta classe</button>`:''}</div></div>`};
+$('side').addEventListener('click',e=>{const b=e.target.closest('[data-fn]');if(!b)return;cur=b.dataset.fn;renderSide();renderCard();$('card').scrollIntoView({block:'start',behavior:'smooth'})});
+$('card').addEventListener('click',e=>{const b=e.target.closest('[data-train]');if(!b)return;$('fFn').value=b.dataset.train;$('fYear').value='all';location.hash='treinar';newRound()});
+
+/* Treinar */
+$('fYear').innerHTML='<option value="all">Todos</option>'+Object.entries(YR).map(([k,v])=>`<option value="${k}">${v}</option>`).join('');
+$('fFn').innerHTML='<option value="all">Todas</option>'+F.filter(f=>Q.some(q=>q.fn===f.id)).map(f=>`<option value="${f.id}">${f.n}</option>`).join('');
+let R=null;
+const pool=()=>{const y=$('fYear').value,fn=$('fFn').value;return Q.filter(q=>(fn==='all'||q.fn===fn)&&(y==='all'||y==='a6'||q.y===y))};
+const upCount=()=>{const n=pool().length;$('fCount').textContent=n?`${n} exercícios disponíveis${n<+$("length").value?` (a ronda terá ${n})`:''}`:'Sem exercícios para esta combinação'};
+['fYear','fFn','length'].forEach(id=>$(id).addEventListener('change',upCount));
+const mkOpts=q=>{if(q.q){const a=q.o.map((t,i)=>({t,ok:i===q.a}));return shuf($("mode").checked?[a.find(x=>x.ok),...shuf(a.filter(x=>!x.ok)).slice(0,2)]:a)}const d=shuf(F.filter(f=>f.id!==q.a && ($("fYear").value!=="base"||f.y==="base")).map(f=>f.id)).slice(0,$("mode").checked?2:3);return shuf([q.a,...d]).map(id=>({t:FM[id].n,ok:id===q.a}))};
+function newRound(list){upCount();const p=list||pool();if(!p.length){$('quiz').innerHTML='<div class="qbox"><p>Não há exercícios com estes filtros. Escolhe outra combinação.</p></div>';return}
+R={qs:shuf(p).slice(0,+$("length").value),i:0,ok:0,done:false};R.qs.forEach(q=>q.opts=mkOpts(q));showQ()}
+function showQ(){const q=R.qs[R.i],c=C[q.fn];
+$('quiz').innerHTML=`<div class="qbox"><div class="qhead"><span>Pergunta ${R.i+1} de ${R.qs.length}</span><span>${R.ok} certa(s)</span></div><div class="meter"><i style="width:${R.i/R.qs.length*100}%"></i></div>
+<p class="qs">${q.q?esc(q.q):hl(q.s,"#64748b")}</p>${q.q?'':'<p class="muted small" style="margin-top:-8px">A que classe pertence a palavra sublinhada?</p>'}
+<div class="opts">${q.opts.map((o,i)=>`<button data-o="${i}">${esc(o.t)}</button>`).join('')}</div><div id="fb"></div></div>`}
+$('quiz').addEventListener('click',e=>{const b=e.target.closest('[data-o]');
+if(b&&R&&!R.done){const q=R.qs[R.i],o=q.opts[+b.dataset.o];R.done=true;if(o.ok)R.ok++;rec(q.fn,o.ok,q.id);
+$('quiz').querySelectorAll('[data-o]').forEach((x,i)=>{x.disabled=true;if(q.opts[i].ok)x.classList.add('ok');else if(x===b)x.classList.add('no')});
+const right=q.opts.find(x=>x.ok).t;
+$('fb').innerHTML=`<div class="fb"><strong style="color:${o.ok?'var(--ok)':'var(--bad)'}">${o.ok?'Certo!':'Ainda não. Resposta: '+esc(right)}</strong>${esc(q.e)}</div><div class="row"><button class="pri" id="next">${R.i+1<R.qs.length?'Próxima':'Ver resultado'}</button>${q.q?'':`<button data-see="${q.fn}">Rever a ficha</button>`}</div>`;
+$('next').focus();return}
+if(e.target.id==='next'){R.i++;R.done=false;if(R.i<R.qs.length)showQ();else endRound();return}
+const s=e.target.closest('[data-see]');if(s){cur=s.dataset.see;location.hash='aprender'}
+if(e.target.id==='again')newRound()});
+function endRound(){const n=R.qs.length,p=Math.round(R.ok/n*100);
+$('quiz').innerHTML=`<div class="qbox"><p class="muted">Resultado da ronda</p><div class="big">${R.ok}/${n}</div><p>${p>=90?'Excelente domínio.':p>=70?'Bom trabalho. Revê as explicações das que falhaste.':'Vale a pena rever as fichas e tentar de novo.'}</p><div class="row"><button class="pri" id="again">Outra ronda</button><a href="#progresso" style="padding:10px 16px;border:1px solid var(--line);border-radius:10px;color:inherit;text-decoration:none">Ver progresso</a></div></div>`}
+$('start').addEventListener('click',()=>newRound());
+$('revErr').addEventListener('click',()=>{const l=pool().filter(q=>S.err.includes(q.id));if(!l.length){$('quiz').innerHTML='<div class="qbox"><p>Não tens erros por rever. Faz uma ronda primeiro.</p></div>';return}newRound(l)});
+
+/* Analisar */
+let ai=0; const availableAn=()=>AN.filter((s,i)=>$('anYear').value!=='base'||i<12); $('anYear').onchange=()=>{ai=0;showAn()};
+function showAn(){const s=availableAn()[ai];
+$('anBox').innerHTML=`<div class="qhead">Frase ${ai+1} de ${availableAn().length}</div><div class="sent">${s.map(([t,f],i)=>`<div class="cons" data-i="${i}" style="--c:var(--line)"><b>${esc(t)}</b><select aria-label="Classe de ${esc(t)}"><option value="">classe…</option>${ANF.filter(id=>$('anYear').value!=='base'||FM[id].y==='base').map(id=>`<option value="${id}">${FM[id].n}</option>`).join('')}</select><span class="sol"></span></div>`).join('')}</div><div class="row"><button class="pri" id="chk">Verificar</button><button id="anPrev">Anterior</button><button id="anNext">Seguinte</button><button id="anRetry">Tentar de novo</button></div><p id="anMsg" class="note" aria-live="polite"></p>`}
+$('anBox').addEventListener('click',e=>{if(e.target.id==='anNext'){ai=(ai+1)%availableAn().length;showAn()}if(e.target.id==='anPrev'){ai=(ai-1+availableAn().length)%availableAn().length;showAn()}if(e.target.id==='anRetry')showAn();if(e.target.id==='chk'){const s=availableAn()[ai],els=[...$('anBox').querySelectorAll('.cons')];if(els.some(el=>!el.querySelector('select').value)){$('anMsg').textContent='Completa todas as respostas.';return}let ok=0;els.forEach((el,i)=>{const f=s[i][1],sel=el.querySelector('select'),good=sel.value===f;ok+=Number(good);rec(f,good,null);el.classList.add(good?'ok':'no');el.querySelector('.sol').textContent=good?'Certo':'É '+FM[f].n;sel.disabled=true});$('chk').disabled=true;$('anMsg').textContent=`${ok} de ${s.length} palavras certas.`}});
+/* Progresso */
+function showProg(){const rows=F;const tot=rows.reduce((a,f)=>a+(S.st[f.id]?.n||0),0),ok=rows.reduce((a,f)=>a+(S.st[f.id]?.ok||0),0);
+$('pSum').textContent=tot?`${ok} respostas certas em ${tot} (${Math.round(ok/tot*100)}%). Guardado apenas neste dispositivo.`:'Ainda não há respostas registadas. O progresso fica guardado apenas neste dispositivo.';
+$('stats').innerHTML=rows.map(f=>{const o=S.st[f.id]||{ok:0,n:0},p=o.n?Math.round(o.ok/o.n*100):0;return`<div class="st" style="--c:${C[f.id]}"><span>${f.n}</span><div class="bar"><i style="width:${p}%"></i></div><span>${o.n?`${o.ok}/${o.n} · ${p}%`:"Por treinar"}</span></div>`}).join('')}
+$('reset').addEventListener('click',()=>{const b=$('reset');if(b.dataset.c){S={st:{},err:[]};save();showProg();b.textContent='Apagar progresso';delete b.dataset.c}else{b.dataset.c=1;b.textContent='Tens a certeza? Carrega outra vez'}});
+
+/* Rotas */
+const V=['inicio','aprender','treinar','analisar','progresso','instalar'];
+function route(){const h=location.hash.slice(1),v=V.includes(h)?h:'inicio';
+V.forEach(x=>$('v-'+x).classList.toggle('on',x===v));
+document.querySelectorAll('nav.tabs a').forEach(a=>{if(a.getAttribute('href')==='#'+v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+if(v==='aprender'){renderSide();renderCard()}
+if(v==='treinar'&&!R)newRound();
+if(v==='analisar')showAn();
+if(v==='progresso')showProg();
+window.scrollTo(0,0)}
+window.addEventListener('hashchange',route);route();
+}
+</script>
+</body>
+</html>
