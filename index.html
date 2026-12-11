@@ -1,343 +1,68 @@
 <!DOCTYPE html>
-<html lang="pt">
+<html lang="pt-PT">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Recursos Digitais de Português & MILAGE</title>
-    <style>
-        :root {
-            --navy-dark: #0b192c;
-            --navy: #1e3a5f;
-            --gold: #c59b27;
-            --gold-bright: #f3c64f;
-            --bg: #f8fafc;
-            --card-bg: #ffffff;
-            --text: #0f172a;
-            --text-light: #475569;
-        }
-        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
-        body { background-color: var(--bg); color: var(--text); line-height: 1.6; min-height: 100vh; display: flex; flex-direction: column; }
-
-        /* Cabeçalho */
-        header {
-            background: linear-gradient(135deg, var(--navy-dark) 0%, var(--navy) 100%);
-            color: #ffffff;
-            text-align: center;
-            padding: 2.2rem 1.5rem 2rem;
-            border-bottom: 4px solid var(--gold);
-            box-shadow: 0 4px 12px rgba(11, 25, 44, 0.15);
-        }
-        header h1 { font-size: 2rem; font-weight: 700; letter-spacing: -0.02em; margin-bottom: 0.35rem; }
-        header h1 span { color: var(--gold-bright); }
-        header p { color: #cbd5e1; font-size: 1rem; max-width: 650px; margin: 0 auto; }
-
-        .container { max-width: 1140px; width: 100%; margin: 0 auto; padding: 2rem 1.25rem 3.5rem; flex-grow: 1; }
-
-        /* Secção Capa com Mascote */
-        .cover-hero {
-            background: #ffffff;
-            border-radius: 20px;
-            padding: 2.5rem 2rem;
-            margin-bottom: 2rem;
-            border: 1px solid #e2e8f0;
-            border-top: 4px solid var(--gold);
-            box-shadow: 0 10px 25px -5px rgba(11, 25, 44, 0.08);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 2.5rem;
-            flex-wrap: wrap;
-            text-align: left;
-            transition: all 0.3s ease;
-        }
-        .cover-hero.hidden { display: none; }
-        .mascot-img {
-            width: 210px;
-            max-width: 100%;
-            height: auto;
-            filter: drop-shadow(0 8px 14px rgba(11, 25, 44, 0.14));
-            animation: float 4s ease-in-out infinite;
-        }
-        @keyframes float {
-            0%, 100% { transform: translateY(0px); }
-            50% { transform: translateY(-7px); }
-        }
-        .cover-text { max-width: 520px; }
-        .cover-text h2 { font-size: 1.65rem; color: var(--navy-dark); margin-bottom: 0.65rem; }
-        .cover-text p { color: var(--text-light); font-size: 1.02rem; margin-bottom: 0.5rem; }
-        .cover-hint {
-            display: inline-block; margin-top: 0.75rem; font-size: 0.88rem;
-            font-weight: 600; color: var(--navy); background: #fefce8;
-            border: 1px solid #fde047; padding: 0.4rem 0.9rem; border-radius: 999px;
-        }
-
-        /* Barra de Pesquisa e Botões de Domínio */
-        .controls { display: flex; flex-direction: column; gap: 1.25rem; margin-bottom: 2rem; align-items: center; }
-        .search-row { display: flex; gap: 0.6rem; width: 100%; max-width: 560px; justify-content: center; }
-        #searchInput {
-            flex-grow: 1; padding: 0.8rem 1.35rem;
-            border: 1.5px solid #cbd5e1; border-radius: 999px; font-size: 1rem;
-            background: #ffffff; color: var(--text); outline: none; transition: all 0.2s;
-            box-shadow: 0 2px 6px rgba(11, 25, 44, 0.04);
-        }
-        #searchInput:focus { border-color: var(--gold); box-shadow: 0 0 0 3px rgba(197, 155, 39, 0.18); }
-
-        .back-btn {
-            display: none; align-items: center; gap: 0.35rem;
-            background: #e2e8f0; color: var(--navy-dark); border: none;
-            padding: 0 1.1rem; border-radius: 999px; font-weight: 600;
-            font-size: 0.88rem; cursor: pointer; transition: background 0.2s; white-space: nowrap;
-        }
-        .back-btn:hover { background: #cbd5e1; }
-        .back-btn.visible { display: inline-flex; }
-
-        .filters { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.6rem; }
-        .filter-btn {
-            background: #ffffff; border: 1.5px solid #cbd5e1; padding: 0.6rem 1.15rem;
-            border-radius: 999px; cursor: pointer; font-weight: 600; font-size: 0.85rem;
-            color: var(--navy); transition: all 0.2s; letter-spacing: 0.02em;
-            box-shadow: 0 2px 4px rgba(11, 25, 44, 0.03);
-        }
-        .filter-btn:hover { border-color: var(--gold); color: var(--navy-dark); background: #fffbeb; transform: translateY(-1px); }
-        .filter-btn.active {
-            background: var(--navy-dark); color: var(--gold-bright);
-            border-color: var(--gold); box-shadow: 0 4px 10px rgba(11, 25, 44, 0.2);
-        }
-
-        /* Destaques para MILAGE e Apoio ao Prof */
-        .filter-btn[data-domain="MILAGE APRENDER+"] {
-            border-color: #2563eb; color: #1d4ed8; background: #eff6ff;
-        }
-        .filter-btn[data-domain="MILAGE APRENDER+"].active {
-            background: #1d4ed8; color: #ffffff; border-color: var(--gold);
-        }
-        .filter-btn[data-domain="APOIO AO PROF"] {
-            border-style: dashed; border-color: var(--gold);
-        }
-        .filter-btn[data-domain="APOIO AO PROF"].active { border-style: solid; }
-
-        /* Grelha de Cartões (oculta na capa) */
-        .grid { display: none; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 1.5rem; }
-        .grid.visible { display: grid; }
-
-        .card {
-            background: var(--card-bg); border-radius: 12px; padding: 1.6rem;
-            box-shadow: 0 4px 10px rgba(11, 25, 44, 0.05);
-            border: 1px solid #e2e8f0; border-top: 3px solid var(--navy);
-            display: flex; flex-direction: column; justify-content: space-between;
-            transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
-        }
-        .card:hover {
-            transform: translateY(-4px);
-            box-shadow: 0 12px 20px -5px rgba(11, 25, 44, 0.12);
-            border-top-color: var(--gold);
-        }
-
-        .badge {
-            display: inline-block; padding: 0.28rem 0.8rem; border-radius: 999px;
-            font-size: 0.72rem; font-weight: 700; text-transform: uppercase;
-            letter-spacing: 0.04em; margin-bottom: 0.85rem; width: fit-content;
-            background: #f1f5f9; color: var(--navy); border: 1px solid #cbd5e1;
-        }
-        .dom-ORALIDADE { background: #eff6ff; color: #1e40af; border-color: #bfdbfe; }
-        .dom-LEITURA { background: #f0f9ff; color: #0369a1; border-color: #bae6fd; }
-        .dom-EDUCAÇÃO-LITERÁRIA { background: #fefce8; color: #854d0e; border-color: #fde047; }
-        .dom-GRAMÁTICA { background: #f8fafc; color: #0f172a; border-color: #94a3b8; }
-        .dom-ESCRITA { background: #fffbeb; color: #92400e; border-color: #fcd34d; }
-        .dom-VALORES { background: #eef2ff; color: #3730a3; border-color: #c7d2fe; }
-        .dom-MILAGE-APRENDER\+ { background: #dbeafe; color: #1e3a8a; border-color: #60a5fa; }
-        .dom-APOIO-AO-PROF { background: var(--navy-dark); color: var(--gold-bright); border-color: var(--gold); }
-
-        .card h3 { font-size: 1.22rem; margin-bottom: 0.55rem; color: var(--navy-dark); }
-        .card p { color: var(--text-light); font-size: 0.95rem; margin-bottom: 1.5rem; flex-grow: 1; }
-        .card a {
-            display: block; text-align: center; background: var(--navy-dark); color: #ffffff;
-            text-decoration: none; padding: 0.7rem 1rem; border-radius: 8px; font-weight: 600;
-            border: 1px solid var(--navy-dark); transition: all 0.2s;
-        }
-        .card a:hover { background: var(--gold); color: var(--navy-dark); border-color: var(--gold); }
-        .empty-msg { text-align: center; grid-column: 1 / -1; color: var(--text-light); padding: 2.5rem; }
-
-        @media (max-width: 640px) {
-            .cover-hero { text-align: center; padding: 2rem 1.25rem; }
-            .mascot-img { width: 165px; }
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Recursos Digitais de Português &amp; MILAGE</title>
+<style>
+:root{--navy-dark:#0b192c;--navy:#1e3a5f;--gold:#c59b27;--gold-bright:#f3c64f;--bg:#f8fafc;--card-bg:#ffffff;--text:#0f172a;--text-light:#475569}
+*{box-sizing:border-box;margin:0;padding:0;font-family:'Segoe UI',system-ui,sans-serif}
+body{background-color:var(--bg);color:var(--text);line-height:1.6;min-height:100vh;display:flex;flex-direction:column}
+header{background:linear-gradient(135deg,var(--navy-dark) 0%,var(--navy) 100%);color:#fff;text-align:center;padding:2.2rem 1.5rem 2rem;border-bottom:4px solid var(--gold);box-shadow:0 4px 12px rgba(11,25,44,.15)}
+header h1{font-size:2rem;font-weight:700;letter-spacing:-.02em;margin-bottom:.35rem}header h1 span{color:var(--gold-bright)}header p{color:#cbd5e1;font-size:1rem;max-width:650px;margin:0 auto}
+.container{max-width:1140px;width:100%;margin:0 auto;padding:2rem 1.25rem 3.5rem;flex-grow:1}
+.cover-hero{background:#fff;border-radius:20px;padding:2.5rem 2rem;margin-bottom:2rem;border:1px solid #e2e8f0;border-top:4px solid var(--gold);box-shadow:0 10px 25px -5px rgba(11,25,44,.08);display:flex;align-items:center;justify-content:center;gap:2.5rem;flex-wrap:wrap;text-align:left;transition:all .3s ease}.cover-hero.hidden{display:none}
+.mascot-img{width:210px;max-width:100%;height:auto;filter:drop-shadow(0 8px 14px rgba(11,25,44,.14));animation:float 4s ease-in-out infinite}@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+.cover-text{max-width:520px}.cover-text h2{font-size:1.65rem;color:var(--navy-dark);margin-bottom:.65rem}.cover-text p{color:var(--text-light);font-size:1.02rem;margin-bottom:.5rem}.cover-hint{display:inline-block;margin-top:.75rem;font-size:.88rem;font-weight:600;color:var(--navy);background:#fefce8;border:1px solid #fde047;padding:.4rem .9rem;border-radius:999px}
+.controls{display:flex;flex-direction:column;gap:1.25rem;margin-bottom:2rem;align-items:center}.search-row{display:flex;gap:.6rem;width:100%;max-width:560px;justify-content:center}#searchInput{min-width:0;flex-grow:1;padding:.8rem 1.35rem;border:1.5px solid #cbd5e1;border-radius:999px;font-size:1rem;background:#fff;color:var(--text);outline:none;transition:all .2s;box-shadow:0 2px 6px rgba(11,25,44,.04)}#searchInput:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(197,155,39,.18)}
+.back-btn{display:none;align-items:center;gap:.35rem;background:#e2e8f0;color:var(--navy-dark);border:none;padding:0 1.1rem;border-radius:999px;font-weight:600;font-size:.88rem;cursor:pointer;transition:background .2s;white-space:nowrap}.back-btn:hover{background:#cbd5e1}.back-btn.visible{display:inline-flex}
+.filters{display:flex;flex-wrap:wrap;justify-content:center;gap:.6rem}.filter-btn{background:#fff;border:1.5px solid #cbd5e1;padding:.6rem 1.15rem;border-radius:999px;cursor:pointer;font-weight:600;font-size:.85rem;color:var(--navy);transition:all .2s;letter-spacing:.02em;box-shadow:0 2px 4px rgba(11,25,44,.03)}.filter-btn:hover{border-color:var(--gold);color:var(--navy-dark);background:#fffbeb;transform:translateY(-1px)}.filter-btn.active{background:var(--navy-dark);color:var(--gold-bright);border-color:var(--gold);box-shadow:0 4px 10px rgba(11,25,44,.2)}
+.filter-btn[data-domain="MILAGE APRENDER+"]{border-color:#2563eb;color:#1d4ed8;background:#eff6ff}.filter-btn[data-domain="MILAGE APRENDER+"].active{background:#1d4ed8;color:#fff;border-color:var(--gold)}.filter-btn[data-domain="APOIO AO PROF"]{border-style:dashed;border-color:var(--gold)}.filter-btn[data-domain="APOIO AO PROF"].active{border-style:solid}
+.grid{display:none;grid-template-columns:repeat(auto-fill,minmax(min(310px,100%),1fr));gap:1.5rem}.grid.visible{display:grid}.card{background:var(--card-bg);border-radius:12px;padding:1.6rem;box-shadow:0 4px 10px rgba(11,25,44,.05);border:1px solid #e2e8f0;border-top:3px solid var(--navy);display:flex;flex-direction:column;justify-content:space-between;transition:transform .2s,box-shadow .2s,border-color .2s}.card:hover{transform:translateY(-4px);box-shadow:0 12px 20px -5px rgba(11,25,44,.12);border-top-color:var(--gold)}
+.badge{display:inline-block;padding:.28rem .8rem;border-radius:999px;font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.04em;margin-bottom:.85rem;width:fit-content;background:#f1f5f9;color:var(--navy);border:1px solid #cbd5e1}
+.dom-ORALIDADE{background:#eff6ff;color:#1e40af;border-color:#bfdbfe}.dom-LEITURA{background:#f0f9ff;color:#0369a1;border-color:#bae6fd}.dom-EDUCAÇÃO-LITERÁRIA{background:#fefce8;color:#854d0e;border-color:#fde047}.dom-GRAMÁTICA{background:#f8fafc;color:#0f172a;border-color:#94a3b8}.dom-ESCRITA{background:#fffbeb;color:#92400e;border-color:#fcd34d}.dom-VALORES{background:#eef2ff;color:#3730a3;border-color:#c7d2fe}.dom-MILAGE-APRENDER\+{background:#dbeafe;color:#1e3a8a;border-color:#60a5fa}.dom-APOIO-AO-PROF{background:var(--navy-dark);color:var(--gold-bright);border-color:var(--gold)}
+.card h3{font-size:1.22rem;margin-bottom:.55rem;color:var(--navy-dark)}.card p{color:var(--text-light);font-size:.95rem;margin-bottom:1.5rem;flex-grow:1}.card a,.group-btn{display:block;width:100%;text-align:center;background:var(--navy-dark);color:#fff;text-decoration:none;padding:.7rem 1rem;border-radius:8px;font-weight:600;font-size:1rem;border:1px solid var(--navy-dark);transition:all .2s;cursor:pointer}.card a:hover,.group-btn:hover{background:var(--gold);color:var(--navy-dark);border-color:var(--gold)}.empty-msg{text-align:center;grid-column:1/-1;color:var(--text-light);padding:2.5rem}
+.group-list{padding-left:1.2rem;color:var(--text-light);font-size:.95rem;margin:0 0 1.5rem}.group-header{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:.9rem}.group-header h2{font-size:1.35rem;color:var(--navy-dark)}.group-header button{background:#fff;border:1px solid #cbd5e1;border-radius:999px;padding:.6rem 1rem;color:var(--navy);font-weight:600;cursor:pointer}button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+@media(max-width:640px){.cover-hero{text-align:center;padding:2rem 1.25rem}.mascot-img{width:165px}}@media(prefers-reduced-motion:reduce){.mascot-img{animation:none}}
+.featured{grid-column:1/-1;background:linear-gradient(135deg,var(--navy-dark),var(--navy));border-top:4px solid var(--gold);color:white}.featured h3{color:var(--gold-bright);font-size:1.65rem}.featured p{color:#e2e8f0}.featured a{background:var(--gold-bright);color:var(--navy-dark);border-color:var(--gold-bright);max-width:330px}.dom-PLNM{background:#e8f5ee;color:#176044;border-color:#a7d6ba}</style>
 </head>
 <body>
-
-<header>
-    <h1>Repositório de Recursos <span>Interativos</span></h1>
-    <p>Português &amp; MILAGE APRENDER+ • Aplicações e atividades digitais</p>
-</header>
-
+<header><h1>Repositório de Recursos <span>Interativos</span></h1><p>Português &amp; MILAGE APRENDER+ • Aplicações e atividades digitais</p></header>
 <div class="container">
-    <!-- Capa Inicial com Mascote -->
-    <section class="cover-hero" id="coverHero">
-        <img src="mascote.png" alt="Mascote Português e MILAGE Aprender+" class="mascot-img">
-        <div class="cover-text">
-            <h2>Bem-vindo ao teu espaço de aprendizagem!</h2>
-            <p>Aqui encontras jogos, desafios de leitura, escrita, gramática e atividades interativas organizadas por domínio, incluindo recursos da plataforma <strong>MILAGE APRENDER+</strong>.</p>
-            <span class="cover-hint">👇 Escolhe um domínio abaixo ou usa a pesquisa para começar</span>
-        </div>
-    </section>
-
-    <div class="controls">
-        <div class="search-row">
-            <button class="back-btn" id="backToCoverBtn">← Capa</button>
-            <input type="text" id="searchInput" placeholder="Pesquisar recurso ou palavra-chave...">
-        </div>
-        <div class="filters" id="filterButtons">
-            <button class="filter-btn" data-domain="ORALIDADE">ORALIDADE</button>
-            <button class="filter-btn" data-domain="LEITURA">LEITURA</button>
-            <button class="filter-btn" data-domain="EDUCAÇÃO LITERÁRIA">EDUCAÇÃO LITERÁRIA</button>
-            <button class="filter-btn" data-domain="GRAMÁTICA">GRAMÁTICA</button>
-            <button class="filter-btn" data-domain="ESCRITA">ESCRITA</button>
-            <button class="filter-btn" data-domain="VALORES">VALORES</button>
-            <button class="filter-btn" data-domain="MILAGE APRENDER+">MILAGE APRENDER+</button>
-            <button class="filter-btn" data-domain="APOIO AO PROF">APOIO AO PROF</button>
-            <button class="filter-btn" data-domain="TODOS">VER TODOS</button>
-        </div>
-    </div>
-
-    <div class="grid" id="resourcesGrid"></div>
-</div>
-
+<section class="cover-hero" id="coverHero"><img src="mascote.png" alt="Mascote Português e MILAGE Aprender+" class="mascot-img"><div class="cover-text"><h2>Bem-vindo ao teu espaço de aprendizagem!</h2><p>Aqui encontras jogos, desafios de leitura, escrita, gramática e atividades interativas organizadas por domínio, incluindo recursos da plataforma <strong>MILAGE APRENDER+</strong>.</p><span class="cover-hint">👇 Escolhe um domínio abaixo ou usa a pesquisa para começar</span></div></section>
+<div class="controls"><div class="search-row"><button class="back-btn" id="backToCoverBtn">← Capa</button><input type="text" id="searchInput" placeholder="Pesquisar recurso ou palavra-chave..." aria-label="Pesquisar recursos"></div><div class="filters" id="filterButtons">
+<button class="filter-btn" data-domain="ORALIDADE">ORALIDADE</button><button class="filter-btn" data-domain="LEITURA">LEITURA</button><button class="filter-btn" data-domain="EDUCAÇÃO LITERÁRIA">EDUCAÇÃO LITERÁRIA</button><button class="filter-btn" data-domain="GRAMÁTICA">GRAMÁTICA</button><button class="filter-btn" data-domain="ESCRITA">ESCRITA</button><button class="filter-btn" data-domain="PLNM">PLNM</button><button class="filter-btn" data-domain="VALORES">VALORES</button><button class="filter-btn" data-domain="MILAGE APRENDER+">MILAGE APRENDER+</button><button class="filter-btn" data-domain="APOIO AO PROF">APOIO AO PROF</button><button class="filter-btn" data-domain="TODOS">VER TODOS</button>
+</div></div><div class="grid" id="resourcesGrid" aria-live="polite"></div></div>
 <script>
-    // COLE O LINK CSV DO SEU GOOGLE SHEETS DENTRO DAS ASPAS ABAIXO:
-    const GOOGLE_SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vTwKD-sxwI8ZAb8oLa8YZrwJvP0gOjfcTPHfArWb17QCmWNXWaMocyJDlOFMkBH0THLlhe2wFrh5ZoV/pub?gid=0&single=true&output=csv";
-
-    const fallbackData = [
-        {
-            Titulo: "Escrita Criativa: Uma Aventura",
-            Dominio: "ESCRITA",
-            Descricao: "Atividades e desafios guiados para desenvolver a escrita criativa.",
-            Link: "https://sites.google.com/aeppn.pt/escrita-criativa-uma-aventura?usp=sharing"
-        },
-        {
-            Titulo: "Aplicação Interativa",
-            Dominio: "LEITURA",
-            Descricao: "Recurso digital interativo de apoio às atividades letivas.",
-            Link: "https://chipper-blini-1b237f.netlify.app/"
-        },
-        {
-            Titulo: "Árvore de Histórias",
-            Dominio: "EDUCAÇÃO LITERÁRIA",
-            Descricao: "Exploração criativa e interativa de narrativas e histórias.",
-            Link: "https://arvore-historias-aeppn.netlify.app/"
-        },
-        {
-            Titulo: "Infogenial Lab",
-            Dominio: "APOIO AO PROF",
-            Descricao: "Ferramentas e recursos digitais de apoio à prática docente.",
-            Link: "https://lab.infogenial.pt/"
-        }
-    ];
-
-    let allResources = [];
-    let currentDomain = null; // null = modo capa
-
-    function parseCSV(csvText) {
-        const lines = csvText.split(/\r?\n/).filter(line => line.trim() !== "");
-        const result = [];
-        for (let i = 1; i < lines.length; i++) {
-            const cols = lines[i].split(/,(?=(?:(?:[^"]*"){2})*[^"]*$)/).map(c => c.replace(/^"|"$/g, '').trim());
-            if (cols.length >= 4 && cols[0] && cols[3]) {
-                result.push({
-                    Titulo: cols[0],
-                    Dominio: cols[1].toUpperCase(),
-                    Descricao: cols[2],
-                    Link: cols[3]
-                });
-            }
-        }
-        return result;
-    }
-
-    async function init() {
-        if (GOOGLE_SHEET_CSV_URL) {
-            try {
-                const response = await fetch(GOOGLE_SHEET_CSV_URL);
-                const text = await response.text();
-                allResources = parseCSV(text);
-            } catch (error) {
-                console.error("Erro ao carregar folha:", error);
-                allResources = fallbackData;
-            }
-        } else {
-            allResources = fallbackData;
-        }
-    }
-
-    function updateView() {
-        const cover = document.getElementById("coverHero");
-        const grid = document.getElementById("resourcesGrid");
-        const backBtn = document.getElementById("backToCoverBtn");
-        const searchTerm = document.getElementById("searchInput").value.trim().toLowerCase();
-
-        // Se não há domínio escolhido nem texto pesquisado, mostra apenas a Capa
-        if (!currentDomain && searchTerm === "") {
-            cover.classList.remove("hidden");
-            grid.classList.remove("visible");
-            backBtn.classList.remove("visible");
-            return;
-        }
-
-        // Caso contrário, esconde a Capa e mostra os cartões filtrados
-        cover.classList.add("hidden");
-        grid.classList.add("visible");
-        backBtn.classList.add("visible");
-        grid.innerHTML = "";
-
-        const activeDomain = currentDomain || "TODOS";
-
-        const filtered = allResources.filter(item => {
-            const matchesDomain = activeDomain === "TODOS" || item.Dominio === activeDomain;
-            const matchesSearch = item.Titulo.toLowerCase().includes(searchTerm) || 
-                                  item.Descricao.toLowerCase().includes(searchTerm);
-            return matchesDomain && matchesSearch;
-        });
-
-        if (filtered.length === 0) {
-            grid.innerHTML = `<p class="empty-msg">Nenhum recurso encontrado para este domínio ou pesquisa.</p>`;
-            return;
-        }
-
-        filtered.forEach(item => {
-            const badgeClass = "dom-" + item.Dominio.replace(/\s+/g, '-').replace(/\+/g, '\\+');
-            const card = document.createElement("div");
-            card.className = "card";
-            card.innerHTML = `
-                <div>
-                    <span class="badge ${badgeClass}">${item.Dominio}</span>
-                    <h3>${item.Titulo}</h3>
-                    <p>${item.Descricao}</p>
-                </div>
-                <a href="${item.Link}" target="_blank" rel="noopener">Abrir Recurso ↗</a>
-            `;
-            grid.appendChild(card);
-        });
-    }
-
-    document.querySelectorAll(".filter-btn").forEach(btn => {
-        btn.addEventListener("click", () => {
-            document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
-            btn.classList.add("active");
-            currentDomain = btn.getAttribute("data-domain");
-            updateView();
-        });
-    });
-
-    document.getElementById("searchInput").addEventListener("input", updateView);
-
-    document.getElementById("backToCoverBtn").addEventListener("click", () => {
-        currentDomain = null;
-        document.getElementById("searchInput").value = "";
-        document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
-        updateView();
-    });
-
-    init();
-</script>
-</body>
-</html>
+const GOOGLE_SHEET_CSV_URL="https://docs.google.com/spreadsheets/d/e/2PACX-1vTwKD-sxwI8ZAb8oLa8YZrwJvP0gOjfcTPHfArWb17QCmWNXWaMocyJDlOFMkBH0THLlhe2wFrh5ZoV/pub?gid=0&single=true&output=csv";
+const fallbackData=[{Titulo:"Escrita Criativa: Uma Aventura",Dominio:"ESCRITA",Descricao:"Atividades e desafios guiados para desenvolver a escrita criativa.",Link:"https://sites.google.com/aeppn.pt/escrita-criativa-uma-aventura?usp=sharing"},{Titulo:"Aplicação Interativa",Dominio:"LEITURA",Descricao:"Recurso digital interativo de apoio às atividades letivas.",Link:"https://chipper-blini-1b237f.netlify.app/"},{Titulo:"Árvore de Histórias",Dominio:"VALORES",Descricao:"Exploração criativa e interativa de narrativas e histórias.",Link:"https://arvore-historias-aeppn.netlify.app/"},{Titulo:"Infogenial Lab",Dominio:"APOIO AO PROF",Descricao:"Ferramentas e recursos digitais de apoio à prática docente.",Link:"https://lab.infogenial.pt/"}];
+let allResources=[],currentDomain=null,currentGroup=null,loading=true,loadFailed=false;
+const norm=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
+const groups={};
+function addGroup(key,domain,title,description){groups[key]={domain,title,description,button:'Explorar '+title};}
+addGroup('compreensao','ORALIDADE','COMPREENSÃO','Escutar, compreender e interpretar mensagens.');
+addGroup('exposicao','ORALIDADE','EXPOSIÇÃO','Planificar e realizar apresentações, recontos e debates.');
+addGroup('web','EDUCAÇÃO LITERÁRIA','WEBQUESTs','Percursos de pesquisa e exploração literária.');
+addGroup('escape','EDUCAÇÃO LITERÁRIA','ESCAPE ROOM','Desafios interativos e enigmas.');
+for(const [level,description] of [['A0','Primeiros contactos com a língua portuguesa.'],['A1','Iniciação e comunicação quotidiana.'],['A2','Compreensão e produção de mensagens simples.'],['B1','Desenvolvimento da autonomia linguística.']])addGroup(level,'PLNM',level,description);
+addGroup('grelhas','APOIO AO PROF','GRELHAS','Instrumentos de avaliação, registo e monitorização.');
+addGroup('metodologias','APOIO AO PROF','METODOLOGIAS','Estratégias pedagógicas e inovação educativa.');
+addGroup('recursos','APOIO AO PROF','RECURSOS','Sites, plataformas, projetos e materiais de apoio.');
+const plnm={Titulo:'Português a Fundo',Dominio:'PLNM',Subcategoria:'DESTAQUE',Descricao:'Aplicação transversal de Português Língua Não Materna — TIC, Educação e WEB.',Link:'https://insolitos.github.io/plnm/'};
+function featured(i){return ['PLNM','APOIO AO PROF'].includes(i.Dominio)&&(norm(i.Subcategoria)==='destaque'||(i.Dominio==='APOIO AO PROF'&&norm(i.Titulo).includes('guia pedagogico')&&norm(i.Titulo).includes('aprender portugues'))||(i.Dominio==='PLNM'&&i.Link.replace(/\/$/,'')===plnm.Link.replace(/\/$/,'')));}
+function groupOf(i){if(featured(i))return null;const t=norm(i.Titulo),d=norm(i.Descricao),sub=norm(i.Subcategoria);const explicit=Object.keys(groups).find(k=>groups[k].domain===i.Dominio&&norm(groups[k].title)===sub);if(explicit)return explicit;if(i.Dominio==='APOIO AO PROF'){if(/\bgrelhas?\b/.test(t+' '+d)||['autoavaliacao de portugues','avaliacao por semestre','avaliacao da leitura'].includes(t))return 'grelhas';if(/metodolog|referencial/.test(t))return 'metodologias';return 'recursos';}if(i.Dominio==='EDUCAÇÃO LITERÁRIA'){if(/escape\s*room/.test(t+' '+d))return 'escape';if(/web\s*quest/.test(t+' '+d)||t.startsWith('poesia narrativa')||['poesia','poesia luci','a descoberta de ulisses'].includes(t))return 'web';}if(i.Dominio==='ORALIDADE'){return /exposi|apresenta|debate|reconto|expressao oral/.test(t)?'exposicao':'compreensao';}if(i.Dominio==='PLNM'){return ['A0','A1','A2','B1'].find(k=>new RegExp('\\b'+k.toLowerCase()+'\\b').test(t))||null;}return null;}
+function parseCSV(text){const rows=[];let row=[],cell='',quoted=false;for(let i=0;i<text.length;i++){const c=text[i];if(c==='"'){if(quoted&&text[i+1]==='"'){cell+='"';i++;}else if(quoted||cell===''){quoted=!quoted;}else cell+=c;}else if(c===','&&!quoted){row.push(cell);cell='';}else if((c==='\n'||c==='\r')&&!quoted){if(c==='\r'&&text[i+1]==='\n')i++;row.push(cell);rows.push(row);row=[];cell='';}else cell+=c;}if(cell||row.length){row.push(cell);rows.push(row);}const header=rows.shift()||[];const h=header.map(x=>norm(x).replace(/^\w+\d+:\s*/,''));const idx=(name)=>h.indexOf(name);const t=idx('titulo'),d=idx('dominio'),c=idx('subcategoria'),desc=idx('descricao'),l=idx('link');if([t,d,desc,l].some(i=>i<0))throw Error('Cabeçalhos da folha não reconhecidos');return rows.map(r=>({Titulo:(r[t]||'').trim(),Dominio:(r[d]||'').trim().toUpperCase(),Subcategoria:c<0?'':(r[c]||'').trim(),Descricao:(r[desc]||'').trim(),Link:(r[l]||'').trim()})).filter(r=>r.Titulo&&r.Link);}
+const el=(tag,cls,txt)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(txt!==undefined)e.textContent=txt;return e;};
+function makeCard(item){const card=el('div','card'+(featured(item)?' featured':'')),body=el('div');body.append(el('span','badge dom-'+item.Dominio.replace(/\s+/g,'-'),item.Dominio),el('h3','',item.Titulo),el('p','',item.Descricao));card.append(body);const link=el('a','','Abrir Recurso ↗');try{const u=new URL(item.Link,location.href);if(!['http:','https:'].includes(u.protocol))throw Error('Ligação inválida');link.href=u.href;link.target='_blank';link.rel='noopener';card.append(link);}catch{card.append(el('p','','Ligação indisponível.'));}return card;}
+function makeGroup(key,items){const g=groups[key],card=el('div','card'),body=el('div');body.append(el('span','badge dom-'+g.domain.replace(/\s+/g,'-'),g.domain),el('h3','',g.title),el('p','',g.description+' '+items.length+(items.length===1?' recurso.':' recursos.')));const list=el('ul','group-list');items.forEach(item=>list.append(el('li','',item.Titulo)));body.append(list);const button=el('button','group-btn',g.button);button.type='button';button.addEventListener('click',()=>{currentGroup=key;currentDomain=g.domain;document.querySelectorAll('.filter-btn').forEach(b=>b.classList.toggle('active',b.dataset.domain===g.domain));updateView();document.getElementById('groupHeading')?.focus();});card.append(body,button);return card;}
+async function init(){try{const response=await fetch(GOOGLE_SHEET_CSV_URL);if(!response.ok)throw Error('HTTP '+response.status);const rows=parseCSV(await response.text());if(!rows.length)throw Error('Sem recursos');allResources=rows;if(!rows.some(i=>i.Dominio==='PLNM'&&i.Link.replace(/\/$/,'')===plnm.Link.replace(/\/$/,'')))allResources.push(plnm);}catch(error){console.error('Erro ao carregar folha:',error);allResources=[...fallbackData,plnm];loadFailed=true;}finally{loading=false;updateView();}}
+function updateView(){const cover=document.getElementById('coverHero'),grid=document.getElementById('resourcesGrid'),backBtn=document.getElementById('backToCoverBtn'),searchTerm=norm(document.getElementById('searchInput').value);if(!currentDomain&&!searchTerm){cover.classList.remove('hidden');grid.classList.remove('visible');backBtn.classList.remove('visible');return;}cover.classList.add('hidden');grid.classList.add('visible');backBtn.classList.add('visible');grid.replaceChildren();if(loading){grid.append(el('p','empty-msg','A carregar recursos…'));return;}if(loadFailed)grid.append(el('p','empty-msg','Não foi possível carregar a lista completa. A apresentar recursos de reserva. Atualiza a página para tentar novamente.'));const activeDomain=currentDomain||'TODOS';const filtered=allResources.filter(item=>{const key=groupOf(item);return(activeDomain==='TODOS'||item.Dominio===activeDomain)&&(!searchTerm||norm(item.Titulo+' '+item.Descricao+' '+(key?groups[key].title:'')+' '+item.Subcategoria+' '+item.Dominio).includes(searchTerm));});
+if(currentGroup){const head=el('div','group-header'),btn=el('button','','← Voltar aos recursos');btn.type='button';btn.addEventListener('click',()=>{currentGroup=null;updateView();});const title=el('h2','',groups[currentGroup].title);title.id='groupHeading';title.tabIndex=-1;head.append(btn,title);grid.append(head);const items=filtered.filter(i=>groupOf(i)===currentGroup);items.forEach(i=>grid.append(makeCard(i)));if(!items.length)grid.append(el('p','empty-msg','Nenhum recurso encontrado.'));return;}
+if(searchTerm){filtered.forEach(i=>grid.append(makeCard(i)));if(!filtered.length)grid.append(el('p','empty-msg','Nenhum recurso encontrado.'));return;}
+const visibleGroups=Object.keys(groups).filter(k=>groups[k].domain===activeDomain||(activeDomain==='TODOS'&&filtered.some(i=>groupOf(i)===k)));
+filtered.filter(i=>featured(i)).forEach(i=>grid.append(makeCard(i)));
+visibleGroups.forEach(k=>grid.append(makeGroup(k,filtered.filter(i=>groupOf(i)===k))));
+filtered.filter(i=>!featured(i)&&!groupOf(i)).forEach(i=>grid.append(makeCard(i)));
+if(!filtered.length&&!visibleGroups.length)grid.append(el('p','empty-msg','Nenhum recurso encontrado para este domínio.'));}
+document.querySelectorAll('.filter-btn').forEach(btn=>btn.addEventListener('click',()=>{document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));btn.classList.add('active');currentDomain=btn.dataset.domain;currentGroup=null;updateView();}));document.getElementById('searchInput').addEventListener('input',()=>{currentGroup=null;updateView();});document.getElementById('backToCoverBtn').addEventListener('click',()=>{currentDomain=null;currentGroup=null;document.getElementById('searchInput').value='';document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));updateView();});init();
+</script></body></html>
